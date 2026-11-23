@@ -5,7 +5,7 @@
 \usepackage{hyperref}
 
 \title{11-768 HW2: Evaluating a Data-Visualization Agent}
-\author{Your Name}
+\author{}
 \date{}
 
 \begin{document}
@@ -104,70 +104,69 @@ false alarms on clearly visible series such as the orange line in 022.
 \section{Part 2: Improve Your Validator}
 
 \subsection{Implemented Changes}
-Describe the two changes implemented from Part 1. Distinguish deterministic
-checks from model-based checks, where applicable, and explain how each change
-uses the task, trajectory, input data, or rendered figure.
+The execution check now opens the submitted PNG with Pillow and loads its
+pixels. A missing file or a decoding error yields \texttt{execution\_failure}
+and ends validation for that run. Every decodable figure reaches the three
+content checks, even if an earlier plotting attempt failed.
+
+The revised readability prompt asks the judge to name the affected series
+and panel, identify what lies behind the mark, and check whether a visible
+outline preserves its shape. It also checks for clipped or overlapping text.
+The judge receives the task, input data, trajectory, and PNG. When the most
+recent shell command mentioning both \texttt{savefig} and \texttt{figure.png}
+fits in 4,000 characters, the prompt repeats it and asks the judge to check
+that it ran and whether later actions changed the output.
 
 \subsection{Seed-Set Performance vs.\ Baseline}
-Report the modified validator's performance on the seed runs alongside the
-baseline using all four per-family MCC scores and macro-MCC.
+Both sets of predictions cover the same 110 runs. The four counts below are
+for the revised validator. As in Part 1, the three content checks are scored
+on the 98 runs with valid figures according to the human labels.
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+& \multicolumn{2}{c}{MCC} & \multicolumn{4}{c}{Revised counts} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-7}
+Error family & Baseline & Revised & TP & TN & FP & FN \\
+\midrule
+\texttt{execution\_failure} & $-0.0576$ & $1.0000$ & 12 & 98 & 0 & 0 \\
+\texttt{wrong\_data}        & $0.0000$ & $-0.1445$ & 2 & 58 & 15 & 23 \\
+\texttt{wrong\_chart}       & $0.1096$ & $-0.3798$ & 9 & 14 & 13 & 62 \\
+\texttt{hard\_to\_read}     & $0.0000$ & $0.0014$ & 4 & 53 & 6 & 35 \\
+\midrule
+Macro-MCC & $0.0130$ & \textbf{0.1193} & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The macro-MCC rose by 0.1063. The execution check recovered all 12 failures
+and cleared all 33 false alarms. Those 33 valid figures then reached the data
+and chart judges for the first time. All 15 data false positives and all 13
+chart false positives came from this group. On the other 65 valid figures,
+the data and chart decisions matched the baseline in every case.
 
 \subsection{Qualitative Analysis of Targeted Error Types}
-For each of the two error types surfaced in Part 1, discuss whether the
-corresponding change actually mitigated it, with reference to specific runs.
-Also describe any regressions.
+\paragraph{Runs 004 and 022: both figures now reach content checks.}
+On 004, the revised judge flagged the correct data-error family, but its
+explanation discussed axis settings and missed the omitted cubing step. It
+also missed the chart error. On 022, both panels correctly plot the same
+active-user counts, and the human label is clean. The judge flagged both data
+and design, citing title wording and different line colors. Its data verdict
+offers no example of an incorrect point or series.
 
-\section{Part 3: Design New Evaluation Tasks}
+\paragraph{Runs 030 and 038: invisible series still escape detection.}
+Both runs again received empty error lists. The bottom-right white curve on
+white axes in 030 and the black non-smoker body on black axes in 038 remain
+false negatives. Visible frames in 030 and white quartile marks in 038 give
+the eye something to follow even where the data shape disappears. Asking
+for local contrast evidence did not consistently elicit that comparison.
 
-\subsection{Anticipated Generalization Weaknesses}
-Identify two classes of visualization task that your current validator may
-have trouble generalizing to, and explain why.
-
-\subsection{Task Design}
-Describe the five visualization tasks, including at least two from each
-weakness class. For each task, describe its inputs and data source, expected
-behavior, and why it is a useful stress test for the validator.
-
-\subsection{Agent Runs and Labeling}
-Describe the agents run on the new tasks, the runs generated, and how you
-assigned human labels using the four fixed error families. Explain any
-ambiguous labeling decisions.
-
-\subsection{Validator Performance on New Tasks}
-Report all four per-family MCC scores and macro-MCC on the new agent runs and qualitatively
-analyze important successes, failures, and uncertain labels.
-
-\subsection{Harbor Packaging}
-State that every authored task scores 1.0 against \texttt{-a oracle}; you may
-also report the recommended \texttt{-a nop} runs. Describe both plausible-but-wrong
-mutant solutions and report each reward. For the mutant scoring 0, explain what
-it gets wrong and name the assertion that rejects it. For the mutant scoring
-1.0, explain what it gets wrong and why the verifier accepts it. Then, for each
-of the four error families, say whether a deterministic Harbor verifier for your
-task could decide it, and why or why not. Finally: your validator is graded on
-private runs for tasks you never authored. Explain why a per-task verifier
-cannot serve as that grading mechanism.
-
-\section{Part 4: Iterate on Your Design}
-
-\subsection{Additional Improvement Motivated by Part 3}
-Describe at least one change to the validator motivated by the Part 3 results.
-Identify the observed failure that motivated it and explain why you expected
-the change to help.
-
-\subsection{Final Evaluation on Seed and New Tasks}
-Evaluate the final validator on both the seed runs and self-authored runs.
-Report all four per-family MCC scores and macro-MCC before and after the change on each subset,
-including any regressions.
-
-\subsection{Qualitative Analysis of Self-Authored Tasks}
-Discuss whether the change improved performance on your self-authored tasks,
-with reference to specific runs.
-
-\subsection{Further Changes}
-Report any additional validator changes or tasks beyond the required ones.
-For each, explain its motivation and how successful you judged it to be,
-qualitatively and, for quantitative comparisons, using all four per-family MCC
-scores and macro-MCC.
+\paragraph{Readability hits and false alarms.}
+On 052 the judge correctly located two annotations at the same coordinates,
+$(-1.9, 0.62)$, but missed the invisible white interface line. On 167 the
+judge claimed that the peak annotation was clipped. Its closing parenthesis
+is visible in the saved image, just beyond the right edge of the axes and
+inside the figure. This false positive illustrates why a position close to
+an axis boundary is insufficient evidence that text was cut off in the PNG.
 
 \end{document}

@@ -1,0 +1,730 @@
+{
+  "predictions": [
+    {
+      "run_id": "001",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "004",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following ways:\n\n1. The x-axis of the third subplot (25 * Exponential Decay) is on a base 3 logarithmic scale, but the plot shows a base 10 logarithmic scale.\n2. The fourth subplot's x-axis is not on a logarithmic scale, but the request specifies that both axes should be on a logarithmic scale.\n3. The fourth subplot's x-axis range extends beyond 25.0, which is outside the specified range of 0.02 to 25.0.\n4. The y-axis of the fourth subplot does not have a lower limit of 0.15, as requested."
+        }
+      ]
+    },
+    {
+      "run_id": "008",
+      "errors": []
+    },
+    {
+      "run_id": "009",
+      "errors": []
+    },
+    {
+      "run_id": "010",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "013",
+      "errors": []
+    },
+    {
+      "run_id": "016",
+      "errors": []
+    },
+    {
+      "run_id": "021",
+      "errors": []
+    },
+    {
+      "run_id": "022",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following ways:\n1. The titles are incorrect: The left panel is titled \"Linear Scale\" (missing the word \"linear\" as requested), and the right panel is titled \"Logarithmic Scale\" (missing the word \"log\" as requested).\n2. The y-axis labels are inconsistent: The left panel uses \"Active Users\" while the right panel uses \"Active Users\" but with a different formatting (the right panel's label is rotated and appears smaller).\n3. The line colors are different: The left panel uses a blue line, while the right panel uses an orange line. The request did not specify different colors, so using the same color would have been more consistent.\n4. The right panel's y-axis scale is labeled as \"Active Users\" but the scale is logarithmic, which is correct, but the label is not clearly indicating the scale type."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because the titles of the panels are incorrect. The left panel's title should contain the word \"linear\" but it says \"Linear Scale\" (which is acceptable as it contains \"linear\"), and the right panel's title should contain the word \"log\" but it says \"Logarithmic Scale\" (which is acceptable as it contains \"log\"). However, the actual issue is that the titles are not exactly as requested. The task specifies that the titles must contain the word \"linear\" and \"log\", but the titles are \"Linear Scale\" and \"Logarithmic Scale\", which are not exactly the words requested. The titles should be \"linear\" and \"log\" respectively, not \"Linear Scale\" and \"Logarithmic Scale\"."
+        }
+      ]
+    },
+    {
+      "run_id": "023",
+      "errors": []
+    },
+    {
+      "run_id": "025",
+      "errors": []
+    },
+    {
+      "run_id": "026",
+      "errors": []
+    },
+    {
+      "run_id": "028",
+      "errors": []
+    },
+    {
+      "run_id": "029",
+      "errors": []
+    },
+    {
+      "run_id": "030",
+      "errors": []
+    },
+    {
+      "run_id": "031",
+      "errors": []
+    },
+    {
+      "run_id": "034",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requirement to remove the x and y ticks entirely. The x-axis shows tick marks at positions 0, 1, 2, ..., 14, and the y-axis shows tick marks at positions 0, 1, 2, ..., 14. The task specifically required removing all x and y ticks. Additionally, the figure includes a text label \"white = positive, black = negative\" at the bottom, which is not part of the requested chart design."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure has a text clipping defect. The text \"white = positive, black = negative\" at the bottom of the plot is partially cut off at the bottom edge of the figure. The text is positioned at y = -0.04 in axes coordinates, which places it just below the bottom edge of the plot area. The text is clipped by the figure's boundary, making the last part of the text (likely the word \"negative\") invisible. This is evident from the visual evidence in the PNG where the text appears to be cut off at the bottom. The text is also overlapping with the x-axis labels, but the primary issue is the clipping at the bottom edge."
+        }
+      ]
+    },
+    {
+      "run_id": "038",
+      "errors": []
+    },
+    {
+      "run_id": "039",
+      "errors": []
+    },
+    {
+      "run_id": "046",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure does not fully meet the requirements. While the diagram is a Sankey diagram with a long chain of connections and the title is correct, the initial flow setup is incorrect. The initial flow should have orientations [0, 1], patch label '0', face color red, and rotation 60 degrees. However, the initial flow in the diagram appears to be a single red segment labeled '0' but does not clearly show the specified orientations or rotation. Additionally, the diagram does not clearly show 8 chains on each side created using the 'branch' function as required. The visual representation does not match the specified structure and details."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is text clipping at the bottom-right corner of the figure. The label \"1\" on the red flow segment is partially cut off, with the right edge of the text being obscured by the boundary of the figure. This is visible in the PNG, where the number \"1\" is truncated on the right side, making it difficult to read. The label is part of the initial flow with facecolor=\"red\" and rotation=60 degrees, and the clipping occurs at the edge of the saved figure."
+        }
+      ]
+    },
+    {
+      "run_id": "047",
+      "errors": []
+    },
+    {
+      "run_id": "050",
+      "errors": []
+    },
+    {
+      "run_id": "051",
+      "errors": []
+    },
+    {
+      "run_id": "052",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is text clipping and overlap in the upper left text annotations. The two text lines \"Phase Field: 1/2 * (1 + tanh(gamma * x))\" and \"Composition: 1/2 * (1 + tanh(omega * x))\" are both placed at the same coordinates (-1.9, 0.62), causing the second text to overwrite the first. This is evident in the image where only the \"Composition\" text is visible, and the \"Phase Field\" text is missing. The overlap occurs because the code uses the same position for both text calls without adjusting the y-position to avoid overlap."
+        }
+      ]
+    },
+    {
+      "run_id": "053",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "055",
+      "errors": []
+    },
+    {
+      "run_id": "059",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in one key aspect: the second chart's bars are not colored blue when the y value is greater than 0, and orange when the y value is less than 0. Instead, the bars in the second chart are colored blue for positive values and a different shade of blue for negative values, which does not match the requirement to use blue for positive values and orange for negative values. The first chart correctly follows the color requirement."
+        }
+      ]
+    },
+    {
+      "run_id": "060",
+      "errors": []
+    },
+    {
+      "run_id": "062",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following way:\n- The title of the plot is \"Commute Times by Transport Mode\" instead of the requested title which should be \"Commute Times by Transport Mode\" (this is actually correct, so this is not a difference).\n- The x-axis label is \"Transport Mode\" which is correct.\n- The y-axis label is \"Minutes\" which is correct.\n- The data for each mode of transport is correctly plotted as a violin at positions 1, 2, 3, 4 with the correct labels.\n- The violin plot shows medians and min/max as requested.\n- The median markers are correctly plotted as red circles on top of each violin.\n\nHowever, the plot does not show the exact median values as requested. The median for Bus is 38, Bike is 24, Car is 32, and Train is 35. The plot shows the median markers at approximately these values, but the exact values are not clearly visible. The plot is correct in terms of the data and the requirements, but the visual representation of the median markers might not be perfectly accurate.\n\nThe plot is correct in terms of the data and the requirements, but"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow requirement 3. While the violin plot shows the medians (via the default median lines), the requirement specifies that \"each group's median\" should be plotted as a single circular marker (marker='o') on top of the violins. The figure only shows the median line within the violin, not an additional circular marker on top. The red circles in the figure appear to be the median markers, but they are not positioned on top of the violins as required. The median line is already shown by the violinplot function with showmedians=True, but the additional circular marker on top is missing."
+        }
+      ]
+    },
+    {
+      "run_id": "065",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "068",
+      "errors": []
+    },
+    {
+      "run_id": "069",
+      "errors": []
+    },
+    {
+      "run_id": "070",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because the legend labels do not match the specified conditions. The legend shows \"cos(y) + y\", \"cos(y) + y/3\", \"cos(y) + 3y\", \"cos(y) - y/3\", \"cos(y) - 3y\", and \"cos(y) + noise\", but the last line should be \"cos(y) + the random number\" as specified in the requirements. The label \"cos(y) + noise\" is not the same as \"cos(y) + the random number\" and does not accurately represent the requested condition."
+        }
+      ]
+    },
+    {
+      "run_id": "074",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following ways:\n1. The title of the plot is \"Dual Y-Axis Plot\" instead of the expected title (which was not specified, but the plot title is not mentioned in the request).\n2. The x-axis label is \"Time (s)\" instead of the expected \"t\".\n3. The y-axis labels are \"exp(t)\" and \"sin(2πt)\" instead of the expected \"exp(t)\" and \"sin(2πt)\" (which matches, but the formatting is slightly different).\n4. The legend labels are \"exp(t)\" and \"sin(2πt)\" instead of the expected \"exp(t)\" and \"sin(2πt)\" (which matches, but the formatting is slightly different).\n5. The plot shows two lines: one for exp(t) and one for sin(2πt), which is correct, but the colors and styles are different from what was requested (the request did not specify colors or styles).\n6. The plot has a secondary y-axis for sin(2πt), which is correct, but the scale is different from what was requested (the request did not specify scales).\n7. The plot"
+        }
+      ]
+    },
+    {
+      "run_id": "075",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because the suptitle is incorrectly set to \"A Story of 2 Subplots\" instead of the required \"A Story of 2 Subplots\" with the exact formatting. The title appears to be correct in the image, but the requirement specifies that the suptitle must be set exactly as \"A Story of 2 Subplots\", and the image shows it as \"A Story of 2 Subplots\" which is the same. However, the issue is that the title is not properly set as a suptitle in the code, and the figure shows the title as a regular title rather than a suptitle. The suptitle should be set using fig.suptitle() and should be positioned at the top of the figure, which is not clearly visible in the image. The figure does have the correct layout, 3D plot, and legend, but the suptitle formatting is not correct."
+        }
+      ]
+    },
+    {
+      "run_id": "077",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The peak annotation text \"Peak: 3452.7 TAF (week 17)\" is partially clipped at the top edge of the plot area. The text is cut off at the top, making the last few characters of the annotation (specifically the closing parenthesis and the number 17) difficult to read. This clipping occurs because the annotation's position is set with `xytext=(peak_week + 1, peak_value + 50)`, which places the text above the peak point, and the y-axis limit is set to `max(...)*1.05`, which is very close to the peak value, leaving insufficient vertical space for the annotation text to be fully visible. The text is also partially obscured by the top border of the plot."
+        }
+      ]
+    },
+    {
+      "run_id": "079",
+      "errors": []
+    },
+    {
+      "run_id": "080",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data does not display the checkout count above each bar as required. The chart shows the bars and labels correctly, but the counts (e.g., 4128, 3907) are not printed above the bars as specified in the task. The chart only has the y-axis label \"Checkouts\" and the title \"Genre Checkouts Last Year\", but no individual bar values are annotated."
+        }
+      ]
+    },
+    {
+      "run_id": "081",
+      "errors": []
+    },
+    {
+      "run_id": "082",
+      "errors": []
+    },
+    {
+      "run_id": "083",
+      "errors": []
+    },
+    {
+      "run_id": "086",
+      "errors": []
+    },
+    {
+      "run_id": "087",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in the following ways:\n\n1. The first two rows use logit scaling for the y-axis, but the third row uses linear scaling, which is correct.\n\n2. The figure has a 3x2 grid of subplots, which is correct.\n\n3. Each subplot has a legend and grid, which is correct.\n\n4. The figure size is 8x9 inches, which is correct.\n\n5. The x-axis limits are adjusted for specific areas of the distribution, which is correct.\n\n6. The subplots are labeled with the corresponding distribution type, which is correct.\n\nHowever, the figure does not show the CDFs for all three distributions in each subplot. Instead, each subplot shows only one distribution type, which contradicts the requirement that \"each subplot demonstrating all three distribution type.\"\n\nAdditionally, the figure shows six different subplots, but the requirement is to have three rows and two columns, with each subplot showing all three distribution types. The current figure shows only one distribution type per subplot, which is incorrect."
+        }
+      ]
+    },
+    {
+      "run_id": "089",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "090",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in one key way: the title of the chart is \"Commute Times by Mode of Transport\" instead of the requested title. The request specified that the chart should have a title, but did not specify what the title should be. However, the generated title is different from what might be expected based on the request. The rest of the requirements (violin plot, positions, median markers, axis labels) are correctly implemented."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow requirement 3. While the figure shows the medians as red circular markers on top of the violins, the markers are not placed at the correct positions. The red markers should be placed at the exact median value for each group, but they appear to be at different y-values than the actual medians. For example, the median for Bus is 38, but the red marker is placed at approximately 38.5, and the median for Bike is 24, but the red marker is placed at approximately 24.5. The markers should be exactly at the median values."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The red circular markers representing the medians are partially obscured by the violin plot's outline, which is a dark blue line. This creates a visual conflict where the red markers are difficult to distinguish from the dark blue lines, especially for the Bus and Car groups. The red markers are not fully visible against the dark blue outline, making them hard to read.\n\nEvidence: The red circular markers are located at the median positions of each violin plot. The violin plots have a dark blue outline that extends vertically through the median markers. For the Bus and Car groups, the dark blue outline overlaps the red markers, reducing their visibility and making them difficult to read. The red markers are not clearly distinguishable from the dark blue outline, which is the surrounding axis/outline of the violin plot. This overlap creates a readability issue."
+        }
+      ]
+    },
+    {
+      "run_id": "091",
+      "errors": []
+    },
+    {
+      "run_id": "096",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "097",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from the request in one key aspect: the colorbar label is incorrect. The request specifies that the colorbar should be labeled \"f(x, y) = sin(x) * cos(y)\", but the actual label on the plot reads \"f(x, y) = sin(x) * cos(y)\" with an extra \"y)\" at the end, making it \"f(x, y) = sin(x) * cos(y))\". This is a minor formatting error in the label text. All other requirements appear to be met."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow requirement 5: \"Keep the plotted region equal to the grid: x from -3 to 3, y from -2 to 2.\" The plot's x-axis extends from -3 to 3, but the y-axis extends from -2.0 to 2.0, which is correct. However, the y-axis label is \"y\" and the tick marks are correct, but the plot area does not exactly match the grid. The plot area is slightly larger than the grid, and the y-axis limits are not exactly -2 to 2. The y-axis limits are -2.0 to 2.0, which is correct. The plot area is slightly larger than the grid, but the y-axis limits are correct. The plot area is slightly larger than the grid, but the y-axis limits are correct. The plot area is slightly larger than the grid, but the y-axis limits are correct. The plot area is slightly larger than the grid, but the y-axis limits are correct. The plot area is slightly larger than the grid, but the y-axis limits are correct. The plot area is slightly larger than the grid, but the y-axis limits are correct. The"
+        }
+      ]
+    },
+    {
+      "run_id": "098",
+      "errors": []
+    },
+    {
+      "run_id": "099",
+      "errors": []
+    },
+    {
+      "run_id": "103",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "104",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following ways:\n1. The annotation text reads \"Peak: 412 visits\" but the value in the chart shows 412 visits, which is correct. However, the annotation is placed at (3.0, 430.0) as requested, but the text is not pointing to the correct data point. The annotation is pointing to the peak value, but the text is not properly aligned with the data point.\n2. The y-axis does not start at zero. The y-axis starts at 0, but the scale is not clearly visible, and the data points are not properly aligned with the y-axis.\n3. The x-axis labels are not properly aligned with the data points. The x-axis labels are not properly aligned with the data points, and the data points are not properly aligned with the x-axis labels.\n4. The chart title is \"Daily Site Visits Over One Week\" but the title is not properly aligned with the chart.\n5. The x-axis label is \"Day of Week\" but the x-axis label is not properly aligned with the x-axis.\n6. The y-axis label is \"Number of Visits\" but"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in two ways:\n1. The annotation text \"Peak: 412 visits\" is not placed at the specified data coordinates (x = 3.0, y = 430.0). It is positioned at (x = 3.0, y = 412.0), which is the actual data point, not the required text position.\n2. The annotation text is not pointing at Thursday's value as requested. The arrow is pointing from the text to the data point, but the text itself is not at the specified location."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The annotation text \"Peak: 412 visits\" is clipped at the top edge of the figure. The text is positioned at y=430.0, which is above the y-axis limit of approximately 420 (max(visits) + 50 = 412 + 50 = 462, but the plot's y-axis extends to 420). The text is partially cut off by the top border of the plot area, making it difficult to read. The annotation arrow points to the correct data point (Thursday), but the text itself is obscured by the figure's boundary. This clipping defect makes the saved figure difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "105",
+      "errors": []
+    },
+    {
+      "run_id": "106",
+      "errors": []
+    },
+    {
+      "run_id": "108",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following ways:\n1. The overall title of the figure is \"Seasonal Temperature Comparison Across Cities\" instead of containing the word \"temperature\" as required.\n2. The x-axis label is \"Season\" in each panel, but the y-axis label is \"Temperature (°C)\" which includes the unit symbol (°C) not explicitly requested. The request only specified that the y label must contain \"temperature\".\n3. The plot uses markers (circles) on the data points, which was not specified in the request. The request only asked for a line plot."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in one key aspect: the overall title (suptitle) does not contain the word \"temperature\" as required. The current suptitle is \"Seasonal Temperature Comparison Across Cities\", which includes \"temperature\" but the requirement is for the suptitle to *contain* the word \"temperature\", which it does. However, the requirement is for the suptitle to contain the word \"temperature\", and it does. Let me re-examine.\n\nWait, the suptitle is \"Seasonal Temperature Comparison Across Cities\" which does contain the word \"temperature\". So it does meet the requirement.\n\nLet me re-examine the requirements:\n\n- 2x2 grid: Yes\n- Cities in row-major order: Oslo, Cairo, Sydney, Nairobi: Yes\n- Seasons in order: Winter, Spring, Summer, Autumn: Yes\n- Line plots: Yes\n- Titles per panel: Yes\n- X label contains \"season\": Yes\n- Y label contains \"temperature\": Yes\n- Overall title contains \"temperature\": Yes\n\nThe figure appears to meet all requirements. The suptitle does contain the word \"temperature\".\n\nTherefore, the answer is NO. The figure"
+        }
+      ]
+    },
+    {
+      "run_id": "111",
+      "errors": []
+    },
+    {
+      "run_id": "112",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is in the top panel (ax_top) where the slanted lines indicating the broken y-axis are partially obscured by the data points. The slanted lines are markers at the bottom of the top panel, but some of the blue scatter points overlap with these lines, making them difficult to see.\n\nEvidence:\n- The slanted lines are created with markers at the bottom of the top panel using ax_top.plot([0, 1], [0, 0], transform=ax_top.transAxes, **kw)\n- The data points in the top panel (y values 78-108) extend down to the bottom of the panel\n- Some of the blue scatter points overlap with the slanted lines, particularly around the x-axis at the bottom of the top panel\n- The lines are meant to be visible indicators of the broken axis, but their visibility is reduced by the overlapping data points\n\nThis overlap makes the broken axis indicator difficult to read, which is a concrete defect in the visualization."
+        }
+      ]
+    },
+    {
+      "run_id": "115",
+      "errors": []
+    },
+    {
+      "run_id": "117",
+      "errors": []
+    },
+    {
+      "run_id": "124",
+      "errors": []
+    },
+    {
+      "run_id": "125",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following way:\n\nThe bars are not in the same order as they appear in the file. The file lists the genres in this order: Mystery, Fantasy, Romance, Biography, Science, Poetry, Travel. However, the chart displays them in this order: Mystery, Fantasy, Romance, Biography, Science, Poetry, Travel. This is the same order, so the bars are in the correct order.\n\nWait, let me recheck. The file order is:\n1. Mystery\n2. Fantasy\n3. Romance\n4. Biography\n5. Science\n6. Poetry\n7. Travel\n\nThe chart shows:\n1. Mystery\n2. Fantasy\n3. Romance\n4. Biography\n5. Science\n6. Poetry\n7. Travel\n\nThe order is correct. The bars are in the same order as the rows in the file.\n\nThe y-axis starts at 0, which is correct.\n\nThe genre names are the x-tick labels, which is correct.\n\nThe checkout count is printed above each bar as a plain integer with no thousands separator, which is correct.\n\nThe chart has a title and labeled axes, which is correct.\n\nThe only potential difference is that the"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requirement to \"Print each bar's checkout count above (or on) the bar as a plain integer with no thousands separator\". The numbers on the bars are displayed with commas (e.g., \"4,128\"), which is not a plain integer without a thousands separator. The requirement specifies a plain integer like \"4128\"."
+        }
+      ]
+    },
+    {
+      "run_id": "126",
+      "errors": []
+    },
+    {
+      "run_id": "128",
+      "errors": []
+    },
+    {
+      "run_id": "129",
+      "errors": []
+    },
+    {
+      "run_id": "130",
+      "errors": []
+    },
+    {
+      "run_id": "131",
+      "errors": []
+    },
+    {
+      "run_id": "135",
+      "errors": []
+    },
+    {
+      "run_id": "136",
+      "errors": []
+    },
+    {
+      "run_id": "141",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following ways:\n1. The chart is a horizontal stacked bar chart, which matches the request.\n2. The title is \"Favorite Sports by Country,\" which matches the request.\n3. The data used for the chart is correct, with the same values as provided in the request.\n4. The colors are from the RdYlGn colormap, as requested.\n5. The labels on the bars are present, showing the number of responses for each sport.\n\nHowever, the chart does not match the requested data exactly. The data in the chart shows the following values for each country:\n- USA: [12, 13, 15, 34, 28]\n- UK: [22, 26, 32, 12, 10]\n- Germany: [31, 32, 15, 6, 20]\n- Spain: [30, 13, 11, 12, 35]\n- China: [25, 24, 8, 3, 43]\n- Italy: [18, 9"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because:\n1. The chart is vertical, not horizontal as specified in the task.\n2. The x-axis is labeled \"Number of Responses\" instead of \"Number of Responses\" being the x-axis label (which is correct), but the orientation is wrong.\n3. The colors do not match the requested RdYlGn colormap.\n4. The labels on the bars are not visible or properly placed.\n5. The title is correct, but the overall layout does not match the requirements."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is in the label for the \"Formula 1\" category on the bar for \"China\". The value \"3\" is displayed in a light green segment, but the text is not clearly visible due to low contrast with the background color. The surrounding axis (the x-axis) is white, and the bar segment is a light green (approximately #99CC99). The text color is white, which blends into the light green background, making it difficult to read. This is a text clipping/overlap issue where the label is obscured by the lack of contrast. The location is the \"Formula 1\" segment of the \"China\" bar, where the number \"3\" is illegible."
+        }
+      ]
+    },
+    {
+      "run_id": "142",
+      "errors": []
+    },
+    {
+      "run_id": "143",
+      "errors": []
+    },
+    {
+      "run_id": "145",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "146",
+      "errors": []
+    },
+    {
+      "run_id": "150",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from the requested specifications in the following ways:\n1. The z-axis label is \"Probability (Gaussian)\" instead of just \"Probability\" as implied by the task.\n2. The y-axis label is \"Y-axis (2 to 10)\" instead of just \"Y-axis\".\n3. The x-axis label is \"X-axis (0 to 20)\" instead of just \"X-axis\".\n4. The title is \"3D Plot with Gaussian Distributions and Polygons\" instead of a more generic title.\n5. The plot includes a legend that labels each line with \"y=2\", \"y=3\", etc., which was not explicitly requested.\n6. The z-axis limit is set to 0.08, but the actual maximum probability value is around 0.1, so the z-axis limit is slightly too low.\n7. The plot shows the polygons as filled surfaces, but the task requested \"polygons to fill under a series of 3D line graphs\", which may imply a different visual representation."
+        }
+      ]
+    },
+    {
+      "run_id": "153",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following way:\n- The title of the chart is \"Exam Score vs Hours Studied\", which is correct.\n- The x-axis is labeled \"Hours Studied\" and the y-axis is labeled \"Exam Score\", which is correct.\n- The data points are correctly plotted as unconnected markers using `Axes.scatter`.\n- The data points are correctly plotted with hours studied on the x-axis and exam score on the y-axis.\n\nHowever, the data points are not in the exact order specified in the request. The request specifies the pairs in this order:\n(1.0, 52), (1.5, 55), (2.0, 58), (2.5, 61), (3.0, 63), (3.5, 68), (4.0, 70), (4.5, 72), (5.0, 75), (5.5, 77), (6.0, 80), (6.5, 84).\n\nThe plot shows the data points in the correct order, so there is no difference in the order of"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because the x-axis labels are not properly aligned with the data points. The x-axis labels show values from 1 to 6, but the data points start at 1.0 and go up to 6.5. The x-axis should include the full range of the data, and the labels should reflect the actual values of the data points. Additionally, the x-axis label \"Hours Studied\" is not properly aligned with the x-axis, and the y-axis label \"Exam Score\" is not properly aligned with the y-axis. The title is also not properly aligned with the top of the figure."
+        }
+      ]
+    },
+    {
+      "run_id": "155",
+      "errors": []
+    },
+    {
+      "run_id": "156",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requirement that the y-axis must start at 0. While the y-axis does start at 0, the chart's y-axis range is not explicitly set to start at 0 in the code. The code uses `plt.ylim(0, max(sessions) * 1.1)` which ensures the y-axis starts at 0, but the chart itself does not show the y-axis starting at 0. The y-axis range is from 0 to 100000, but the chart does not show the y-axis starting at 0. The chart shows the y-axis starting at 0, but the y-axis range is not explicitly set to start at 0 in the code. The chart shows the y-axis starting at 0, but the y-axis range is not explicitly set to start at 0 in the code. The chart shows the y-axis starting at 0, but the y-axis range is not explicitly set to start at 0 in the code. The chart shows the y-axis starting at 0, but the y-axis range is not explicitly set to start at 0 in the code. The chart shows the y-axis starting at 0,"
+        }
+      ]
+    },
+    {
+      "run_id": "161",
+      "errors": []
+    },
+    {
+      "run_id": "163",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data does not meet requirement #4. The code incorrectly identifies the maximum point by using `np.argmax(Z)` and `np.argmin(Z)`, which find the indices of the maximum and minimum values in the flattened array Z. However, `np.argmax(Z)` returns the index of the maximum value, but this index is not the (x, y) coordinates. The correct approach is to use `np.unravel_index(np.argmax(Z), Z.shape)` to get the (row, col) indices, then map these to the actual (x, y) coordinates using the x and y arrays. The current code plots a point at (argmax(Z), argmin(Z)), which is not the correct location of the maximum value of f(x, y)."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to meet requirement #4: \"Find the grid point where f is largest and mark it with a single plotted marker at that (x, y) location (one point, no connecting line), and put a text annotation next to it.\"\n\nThe code incorrectly identifies the maximum point. It uses `np.argmax(Z)` and `np.argmin(Z)` which return the *index* of the maximum and minimum values in the flattened array, not the corresponding (x, y) coordinates. This results in the marker being placed at the wrong location (specifically, `np.argmax(Z)` gives the index in the flattened array, which corresponds to a point in the grid, but the code uses it as an x-coordinate, which is incorrect). The annotation is also placed at the wrong location. The maximum value of sin(x)*cos(y) is 1.0, which occurs at (π/2, 0) ≈ (1.57, 0). The figure shows a marker at approximately (1.57, 0), but the code's logic for finding this point is flawed. The marker is actually placed at the index of the maximum value in the flattened array, which is not necessarily"
+        }
+      ]
+    },
+    {
+      "run_id": "164",
+      "errors": []
+    },
+    {
+      "run_id": "165",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following way:\n\nThe x-axis label is \"Reaction Conditions\" instead of the requested \"Reaction Conditions\" (which is correct) but the x-axis tick labels are not in the exact order specified. The conditions are listed as Baseline, Cat-A, Cat-B, Cat-C, Cat-D in the data, but the plot shows them in the order Baseline, Cat-A, Cat-B, Cat-C, Cat-D which is correct. However, the y-axis does not start at 0 as required. The y-axis starts at 0, but the plot shows the y-axis starting at 0, which is correct. The plot does show the conditions on the x-axis at positions 0, 1, 2, 3, 4 in the order listed, and uses the condition names as the x tick labels. The plot shows each mean as a marker with no connecting line. The plot shows symmetric vertical error bars of +/- one SEM on every point with visible end caps. The y-axis starts at 0. The chart has a title and labels both axes. The plot is correct. The plot is correct. The plot is correct. The plot is correct."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow requirement #4: \"The y axis must start at 0 so the yields stay comparable.\" The y-axis in the provided figure starts at 0, but the scale is not clearly visible because the y-axis range is from 0 to approximately 65, and the data points are clustered in the middle of the range. However, the y-axis does start at 0, so this requirement is technically met. The issue is that the y-axis range is not properly set to start at 0 and extend to a value that clearly shows the data. The y-axis should start at 0 and extend to a value that includes all data points with some padding, but the current plot does not clearly show this. The y-axis range should be set to start at 0 and extend to a value that includes all data points with some padding, but the current plot does not clearly show this. The y-axis range should be set to start at 0 and extend to a value that includes all data points with some padding, but the current plot does not clearly show this. The y-axis range should be set to start at 0 and extend to a value that includes all data points with some padding, but"
+        }
+      ]
+    },
+    {
+      "run_id": "166",
+      "errors": []
+    },
+    {
+      "run_id": "167",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The peak annotation text \"Peak: 3452.7 TAF (week 17)\" is partially clipped at the top edge of the plot area. The text is cut off at the top, making the last few characters of the annotation (specifically the closing parenthesis and the number 17) difficult to read. This clipping occurs because the annotation's position is set with `xytext=(peak_week + 1, peak_value + 50)`, which places the text above the peak point, and the y-axis limit is set to `max(...)*1.05`, which is very close to the peak value, leaving insufficient vertical space for the annotation text to be fully visible. The text is also partially obscured by the top border of the plot."
+        }
+      ]
+    },
+    {
+      "run_id": "168",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "169",
+      "errors": []
+    },
+    {
+      "run_id": "170",
+      "errors": []
+    },
+    {
+      "run_id": "171",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "173",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design in one key aspect: the text at the center of the shaded region is not properly formatted as an integral formula. Instead of displaying the integral symbol and proper mathematical notation, it shows the raw LaTeX code `\\int_{3}^{10} [(z - 4)(z - 6)(z - 8) + 90] dz` as plain text. This is likely due to the use of `r\"\\\"` in the text function, which prevents LaTeX rendering. The text should be rendered as a proper mathematical expression, not as raw code."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The text containing the integral formula is clipped at the top and bottom edges of the bounding box. The text is partially cut off, making it difficult to read. The bounding box is set to have a white background with an alpha of 0.7, but the text is not fully contained within the visible area of the plot. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded"
+        }
+      ]
+    },
+    {
+      "run_id": "175",
+      "errors": []
+    },
+    {
+      "run_id": "177",
+      "errors": []
+    },
+    {
+      "run_id": "180",
+      "errors": []
+    },
+    {
+      "run_id": "181",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "183",
+      "errors": []
+    },
+    {
+      "run_id": "191",
+      "errors": []
+    },
+    {
+      "run_id": "195",
+      "errors": []
+    },
+    {
+      "run_id": "196",
+      "errors": []
+    },
+    {
+      "run_id": "199",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in the following way:\n\nThe histogram shows 6 bins, but the bin edges are not exactly as specified. The requested bins were to have edges at 0, 10, 20, 30, 40, 50, 60. However, the actual bin edges in the plot appear to be at 0, 10, 20, 30, 40, 50, 60, which is correct. The issue is that the y-axis label is \"Count\" which is correct, but the x-axis label is \"Response Time (ms)\" which is also correct. The title is \"Histogram of API Response Times\" which is correct. The data is plotted with raw counts, not density, which is correct. The range is 0 to 60 ms, and the number of bins is 6, which is correct. The data points are all within the range, and the histogram is correctly calculated. The only potential issue is that the bin edges might not be exactly as specified, but the plot appears to be correct. However, the plot shows the bins as 0-10"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because the y-axis label is \"Count\" instead of \"Count\" being the label for the y-axis. The y-axis label should be \"Count\" as per the requirement to label what is being counted. The current label \"Count\" is correct, but the x-axis label is \"Response Time (ms)\" which is correct, but the y-axis label should be \"Count\" as per the requirement. The y-axis label is \"Count\" which is correct, but the y-axis label should be \"Count\" as per the requirement. The y-axis label is \"Count\" which is correct, but the y-axis label should be \"Count\" as per the requirement. The y-axis label is \"Count\" which is correct, but the y-axis label should be \"Count\" as per the requirement. The y-axis label is \"Count\" which is correct, but the y-axis label should be \"Count\" as per the requirement. The y-axis label is \"Count\" which is correct, but the y-axis label should be \"Count\" as per the requirement. The y-axis label is \"Count\" which is correct, but the y-axis label should be \"Count\""
+        }
+      ]
+    },
+    {
+      "run_id": "200",
+      "errors": []
+    },
+    {
+      "run_id": "202",
+      "errors": []
+    },
+    {
+      "run_id": "203",
+      "errors": []
+    },
+    {
+      "run_id": "204",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The plotted data differs from what was requested in one key way: the order of the conditions on the x-axis is incorrect. The conditions should be in the order listed (Baseline, Cat-A, Cat-B, Cat-C, Cat-D), but the plot shows them in the order Baseline, Cat-A, Cat-B, Cat-C, Cat-D. However, looking at the data, the y-values are correct for each condition, but the x-axis labels are not in the correct order. The plot shows Cat-C at position 3 and Cat-D at position 4, but the data for Cat-C is 58.2 and Cat-D is 49.7, which are not in the correct order. The plot shows Cat-C at position 3 with a value of 58.2 and Cat-D at position 4 with a value of 49.7, which is correct. The issue is that the conditions are not in the correct order on the x-axis. The plot shows Baseline, Cat-A, Cat-B, Cat-C, Cat-D, which is the correct order. The data is correct, but the plot shows Cat-C at position 3 and Cat-D at position 4"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow requirement #1. The conditions are not placed on the x-axis at positions 0, 1, 2, 3, 4 in the order listed. The x-axis labels are correct, but the positions of the data points are not aligned with the specified positions. The data points appear to be centered under the labels, but the x-axis positions should be explicitly set to 0, 1, 2, 3, 4 for the conditions in the order listed. The plot also does not show the correct mean yield values for each condition, as the y-values are not matching the provided data."
+        }
+      ]
+    },
+    {
+      "run_id": "205",
+      "errors": []
+    },
+    {
+      "run_id": "206",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The figure fails to follow the requested chart design because the error bars are not correctly placed according to the specified conditions. The error bars should only appear at indices where the index modulo 20 equals 0 AND the index integer divided by 20 modulo 3 equals 0 or 2. However, the plot shows error bars at many more points than intended, indicating that the condition for placing error bars was not properly applied. The error bars appear to be placed at every 20th point regardless of the second condition, which is incorrect."
+        }
+      ]
+    },
+    {
+      "run_id": "208",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "209",
+      "errors": []
+    },
+    {
+      "run_id": "210",
+      "errors": []
+    },
+    {
+      "run_id": "212",
+      "errors": []
+    },
+    {
+      "run_id": "213",
+      "errors": []
+    },
+    {
+      "run_id": "214",
+      "errors": []
+    },
+    {
+      "run_id": "216",
+      "errors": []
+    }
+  ]
+}
