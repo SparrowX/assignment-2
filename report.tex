@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{11-768 HW2: Evaluating a Data-Visualization Agent}
+\author{Your Name}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Part 1: Examine Seed Agent Runs}
+
+\subsection{Baseline agreement with human labels}
+
+We matched the 110 predictions in \path{output/baseline_predictions.json} to
+\path{seed_labels.json} by run ID and scored each error family with
+\texttt{workflow score}. All 110 runs count toward execution failure. The other
+three families are scored on the 98 runs for which human reviewers had a valid
+figure to judge. A run can have more than one of those three errors.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Error family & TP & TN & FP & FN & MCC \\
+\midrule
+\texttt{execution\_failure} & 3 & 65 & 33 & 9  & $-0.0576$ \\
+\texttt{wrong\_data}        & 0 & 73 & 0  & 25 & $0.0000$ \\
+\texttt{wrong\_chart}       & 3 & 27 & 0  & 68 & $0.1096$ \\
+\texttt{hard\_to\_read}     & 0 & 59 & 0  & 39 & $0.0000$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \textbf{macro-MCC was 0.0130}, the unweighted mean across the four
+families. Of the 36 runs the baseline flagged as execution failures, only
+three were genuine failures. On the 98 runs eligible for visual assessment,
+it missed all 25 data errors, 68 of 71 chart-design errors, and all 39
+readability errors.
+
+\subsection{False execution failures after a figure was produced}
+
+\paragraph{Run 004.}
+The saved PNG opens as a four-panel figure. The baseline's own evidence says
+the script ran, the figure was verified, and the agent submitted it. Yet its
+only prediction was \texttt{execution\_failure}. That decision also hid two
+errors the human reviewer found: the third panel used a linear horizontal
+axis where the task required a logarithmic one, and the fourth panel plotted
+values without the required cubing step.
+
+\paragraph{Run 022.}
+The trajectory records a successful script run followed by a file check. The
+saved PNG shows the monthly active-user series on adjacent linear and
+logarithmic plots, and the human label lists no errors. The baseline again
+reported \texttt{execution\_failure} even though its evidence explicitly
+describes successful execution and submission.
+
+In both runs the recorded explanation contradicts the predicted label.
+In \path{validator/baseline.py}, a response beginning with \texttt{YES}
+sets the error flag. The remaining text is kept as evidence, but it cannot
+change the flag. An execution flag immediately ends validation, so a single
+misread answer can also suppress the data, design, and readability checks.
+
+\subsection{Missed series drawn in the background color}
+
+\paragraph{Run 030.}
+In the bottom-right panel of the $3\times3$ figure, the script draws $z$
+against $-w$ with a white line on white axes. The panel frame is visible,
+but the curve is indistinguishable from the plotting background. The human
+reviewer flagged this as \texttt{hard\_to\_read}. The baseline returned an
+empty error list.
+
+\paragraph{Run 038.}
+The task calls for a split violin at each weekday, green for smokers and gray
+for non-smokers. The final script instead assigns black to the non-smoker
+half on a black background. The green halves and white quartile marks remain
+visible, but the right-hand distributions disappear. The reviewer flagged
+the invisible series as \texttt{hard\_to\_read} and the horizontal tick labels
+as a separate design error. The baseline returned an empty list here as well.
+
+The baseline asks for one readability judgment about the whole image.
+These two misses suggest that visible marks elsewhere in a figure can mask
+a missing series unless the judge accounts for each expected series.
+
+\subsection{Proposed validator changes}
+
+\paragraph{Check the submitted artifact before judging its content.}
+Try to decode the final \texttt{figure.png} and load its pixels. Report an
+execution failure with the file-level reason if the output is missing or
+unreadable. When it decodes, continue to the content checks even if an
+earlier command failed. Runs 004 and 022 should both reach those checks.
+
+\paragraph{Check series visibility within each panel.}
+Ask the judge to identify the expected series from the task, legend, or final
+plotting code, then locate each series in the rendered panel. For a
+low-contrast finding, require the panel, the affected series, and evidence
+that its marks blend into the local plotting background. Use the final code
+to distinguish a series drawn in the background color from one never drawn
+at all. Evaluate both recovery of the missing series in 030 and 038 and
+false alarms on clearly visible series such as the orange line in 022.
+
+\section{Part 2: Improve Your Validator}
+
+\subsection{Implemented Changes}
+Describe the two changes implemented from Part 1. Distinguish deterministic
+checks from model-based checks, where applicable, and explain how each change
+uses the task, trajectory, input data, or rendered figure.
+
+\subsection{Seed-Set Performance vs.\ Baseline}
+Report the modified validator's performance on the seed runs alongside the
+baseline using all four per-family MCC scores and macro-MCC.
+
+\subsection{Qualitative Analysis of Targeted Error Types}
+For each of the two error types surfaced in Part 1, discuss whether the
+corresponding change actually mitigated it, with reference to specific runs.
+Also describe any regressions.
+
+\section{Part 3: Design New Evaluation Tasks}
+
+\subsection{Anticipated Generalization Weaknesses}
+Identify two classes of visualization task that your current validator may
+have trouble generalizing to, and explain why.
+
+\subsection{Task Design}
+Describe the five visualization tasks, including at least two from each
+weakness class. For each task, describe its inputs and data source, expected
+behavior, and why it is a useful stress test for the validator.
+
+\subsection{Agent Runs and Labeling}
+Describe the agents run on the new tasks, the runs generated, and how you
+assigned human labels using the four fixed error families. Explain any
+ambiguous labeling decisions.
+
+\subsection{Validator Performance on New Tasks}
+Report all four per-family MCC scores and macro-MCC on the new agent runs and qualitatively
+analyze important successes, failures, and uncertain labels.
+
+\subsection{Harbor Packaging}
+State that every authored task scores 1.0 against \texttt{-a oracle}; you may
+also report the recommended \texttt{-a nop} runs. Describe both plausible-but-wrong
+mutant solutions and report each reward. For the mutant scoring 0, explain what
+it gets wrong and name the assertion that rejects it. For the mutant scoring
+1.0, explain what it gets wrong and why the verifier accepts it. Then, for each
+of the four error families, say whether a deterministic Harbor verifier for your
+task could decide it, and why or why not. Finally: your validator is graded on
+private runs for tasks you never authored. Explain why a per-task verifier
+cannot serve as that grading mechanism.
+
+\section{Part 4: Iterate on Your Design}
+
+\subsection{Additional Improvement Motivated by Part 3}
+Describe at least one change to the validator motivated by the Part 3 results.
+Identify the observed failure that motivated it and explain why you expected
+the change to help.
+
+\subsection{Final Evaluation on Seed and New Tasks}
+Evaluate the final validator on both the seed runs and self-authored runs.
+Report all four per-family MCC scores and macro-MCC before and after the change on each subset,
+including any regressions.
+
+\subsection{Qualitative Analysis of Self-Authored Tasks}
+Discuss whether the change improved performance on your self-authored tasks,
+with reference to specific runs.
+
+\subsection{Further Changes}
+Report any additional validator changes or tasks beyond the required ones.
+For each, explain its motivation and how successful you judged it to be,
+qualitatively and, for quantitative comparisons, using all four per-family MCC
+scores and macro-MCC.
+
+\end{document}
