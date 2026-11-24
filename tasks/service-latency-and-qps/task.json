@@ -1,0 +1,6 @@
+{
+  "task_id": "service-latency-and-qps",
+  "task_class": "data aggregation and transformation",
+  "instructions": "Two instances served traffic concurrently during the same 10-second observation window. Instance A completed 90 requests with a mean request duration of 10 ms. Instance B completed 10 requests with a mean request duration of 100 ms. Using Matplotlib, make a figure with two side-by-side panels showing service-wide metrics across all completed requests. On the left, plot the mean request latency in milliseconds. On the right, plot throughput in completed requests per second (QPS). Draw one bar per panel, start both y-axes at zero, include units in the axis labels, and label each bar with its numeric value. Save figure.png.",
+  "inputs": []
+}

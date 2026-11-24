@@ -1,0 +1,6 @@
+{
+  "task_id": "two-level-cache-hit-rates",
+  "task_class": "data aggregation and transformation",
+  "instructions": "A service received 1,000 requests. Every request checked L1 once. L1 served 800 hits. All 200 misses went to L2, where 150 were served and the rest went to the origin. Using Matplotlib, draw three vertical bars labeled L1, L2 and Overall, in that order. For each individual cache, plot the percentage of its lookups that it served. For Overall, plot the percentage of incoming service requests served by either cache. Use a linear y-axis from 0 to 100 labeled 'Hit rate (%)' and label each bar with its percentage. Save figure.png.",
+  "inputs": []
+}

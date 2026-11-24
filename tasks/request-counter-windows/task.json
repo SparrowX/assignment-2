@@ -1,0 +1,11 @@
+{
+  "task_id": "request-counter-windows",
+  "task_class": "data aggregation and transformation",
+  "instructions": "Read counters.csv. Both columns describe requests handled by the same service. requests_in_minute counts requests in the minute ending at the timestamp. requests_total is a cumulative counter sampled at that timestamp. The first row is the opening counter reading. Immediately after the 12:07 sample the service reset the counter to zero. Using Matplotlib, plot total requests in the two consecutive five-minute windows ending at 12:05 and 12:10. Each window excludes its start and includes its end. For each window draw two side-by-side bars: derive one from requests_in_minute and the other independently from requests_total. Label the sources in a legend, identify each window on the x-axis, start the request count axis at zero, and label each bar with its integer value. Save figure.png.",
+  "inputs": [
+    {
+      "name": "counters.csv",
+      "path": "inputs/counters.csv"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "traffic-time-series-by-dimension",
+  "task_class": "grouping traffic by dimensions",
+  "instructions": "Read traffic.csv. Each row gives the request count for one minute, ISP, and HTTP status code. Using Matplotlib, make a 2-by-2 grid of line charts with these panel titles: 'All traffic' (top left), 'By ISP' (top right), 'By status code' (bottom left), and 'By ISP and status code' (bottom right). At each minute show the total across all rows, the totals for each ISP, the totals for each status code, and the original counts for each ISP/status pair, respectively. Put minutes in time order on the horizontal axis and requests per minute on the vertical axis. Mark each sampled point and identify every series in the multi-line panels with a legend. Save figure.png.",
+  "inputs": [
+    {
+      "name": "traffic.csv",
+      "path": "inputs/traffic.csv"
+    }
+  ]
+}
