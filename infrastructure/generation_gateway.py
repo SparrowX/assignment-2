@@ -133,5 +133,11 @@ def complete(request: dict[str, Any]) -> dict[str, Any]:
             break
         time.sleep(min(30, 2**attempt))
     assert response is not None
+    if response.status_code == 400:
+        # Keep the endpoint's explanation when Modal forwards the exception.
+        detail = response.text.strip().replace(endpoint["api_key"], "[redacted]")
+        raise requests.HTTPError(
+            f"{request['model']} HTTP 400: {detail[:2000] or '(empty response body)'}"
+        )
     response.raise_for_status()
     return _qwen_tool_fallback(response.json(), payload["tools"])
