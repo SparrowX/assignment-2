@@ -126,9 +126,26 @@ def complete(request: dict[str, Any]) -> dict[str, Any]:
     }
     headers = {"Authorization": f"Bearer {endpoint['api_key']}"}
 
+    def post():
+        return requests.post(url, json=payload, headers=headers, timeout=300)
+
     response = None
     for attempt in range(6):
-        response = requests.post(url, json=payload, headers=headers, timeout=300)
+        response = post()
+        if (
+            response.status_code == 400
+            and payload["model"].startswith("Qwen/Qwen2.5-Coder-")
+            and payload.get("tool_choice") == "required"
+            and len(payload["tools"]) == 1
+            and payload["tools"][0].get("function", {}).get("name") == "bash"
+            and "validation error for list[" in response.text
+            and "Invalid JSON: EOF while parsing" in response.text
+        ):
+            # vLLM validates the whole generated list in required mode. Naming the
+            # sole tool lets the scaffold validate its arguments and report format errors.
+            payload["tool_choice"] = {"type": "function", "function": {"name": "bash"}}
+            print("Qwen returned incomplete tool JSON; retrying with named bash tool.", flush=True)
+            response = post()
         if response.status_code not in {429, 502, 503, 504}:
             break
         time.sleep(min(30, 2**attempt))
