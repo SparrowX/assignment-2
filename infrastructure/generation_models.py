@@ -68,7 +68,8 @@ class QwenServer:
 
 
 @app.cls(
-    image=serving.base_image(),
+    # This tokenizer release supports both vLLM 0.13 and Hugging Face Hub 0.36.
+    image=serving.base_image("mistral-common[image,hf-hub]==1.8.6"),
     gpu="L40S:1",
     max_containers=1,
     scaledown_window=5 * serving.MINUTES,

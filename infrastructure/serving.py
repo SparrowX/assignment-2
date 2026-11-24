@@ -25,7 +25,7 @@ CUDA = "nvidia/cuda:12.9.0-devel-ubuntu22.04"
 ENVIRONMENT = {"HF_XET_HIGH_PERFORMANCE": "1", "TORCHINDUCTOR_COMPILE_THREADS": "1"}
 
 
-def base_image() -> modal.Image:
+def base_image(*extra_requirements: str) -> modal.Image:
     """The image both deployments serve from, with this module inside it."""
     return (
         modal.Image.from_registry(CUDA, add_python="3.12")
@@ -34,6 +34,7 @@ def base_image() -> modal.Image:
             "vllm==0.13.0",
             "huggingface-hub==0.36.0",
             "flashinfer-python==0.5.3",
+            *extra_requirements,
         )
         .env(ENVIRONMENT)
         .add_local_python_source("serving")
