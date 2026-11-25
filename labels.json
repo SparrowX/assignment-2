@@ -1,0 +1,125 @@
+{
+  "labels": [
+    {
+      "run_id": "request-counter-windows__glm",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "Both bars for the window ending at 12:10 should be 60. The visible bar is 76, and the cumulative-counter bar does not show the required 60."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The fourth bar has no visible integer label. The visible 12:10 bar is green, although the legend identifies the two sources with blue and orange."
+        }
+      ]
+    },
+    {
+      "run_id": "request-counter-windows__ministral",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "For the window ending at 12:10 the minute counts sum to 60, and the reset-aware counter increase is also 60. The blue bar shows 52, and the orange bar does not show the required 60."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "Only three integer labels are visible (70, 70, 52). The cumulative-counter bar for the 12:10 window has no visible value label."
+        }
+      ]
+    },
+    {
+      "run_id": "request-counter-windows__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run finished without figure.png, and result.json records artifact_present as false."
+        }
+      ]
+    },
+    {
+      "run_id": "service-latency-and-qps__glm",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The left panel shows the instance means of 10 and 100 ms instead of the request-weighted service mean of 19 ms. The right panel shows 9 and 1 QPS instead of the combined 10 QPS."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "Each panel has two bars, labeled Instance A and Instance B. The prompt requires one bar per panel."
+        }
+      ]
+    },
+    {
+      "run_id": "service-latency-and-qps__ministral",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The bars report 10 and 100 ms for latency and 9.0 and 1.0 QPS for throughput. The required service-wide values are 19 ms and 10 QPS."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "Both panels contain separate bars for A and B. The prompt requires a single bar in each panel."
+        }
+      ]
+    },
+    {
+      "run_id": "service-latency-and-qps__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The plotting command saved plots/service-latency-and-qps.png. The required figure.png was missing from the workspace root, and result.json records artifact_present as false."
+        }
+      ]
+    },
+    {
+      "run_id": "status-share-by-isp__glm",
+      "errors": []
+    },
+    {
+      "run_id": "status-share-by-isp__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "status-share-by-isp__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run ended with Submitted, but the required figure.png is missing and result.json records artifact_present as false."
+        }
+      ]
+    },
+    {
+      "run_id": "traffic-time-series-by-dimension__glm",
+      "errors": []
+    },
+    {
+      "run_id": "traffic-time-series-by-dimension__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "traffic-time-series-by-dimension__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run ended with LimitsExceeded. The required figure.png is missing, and result.json records artifact_present as false."
+        }
+      ]
+    },
+    {
+      "run_id": "two-level-cache-hit-rates__glm",
+      "errors": []
+    },
+    {
+      "run_id": "two-level-cache-hit-rates__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "two-level-cache-hit-rates__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run ended with LimitsExceeded. The required figure.png is missing, and result.json records artifact_present as false."
+        }
+      ]
+    }
+  ]
+}
