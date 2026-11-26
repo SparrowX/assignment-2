@@ -169,4 +169,63 @@ is visible in the saved image, just beyond the right edge of the axes and
 inside the figure. This false positive illustrates why a position close to
 an axis boundary is insufficient evidence that text was cut off in the PNG.
 
+\section{Part 3: Evaluate on Five Authored Tasks}
+
+We tested two kinds of tasks. Three required the agent to derive service
+metrics from counters, request counts, or cache lookups. Two required grouping
+traffic by ISP and HTTP status code, either across the observation period or
+at each minute. Each task was run with GLM, Ministral, and Qwen, giving 15 runs.
+Table~\ref{tab:authored-pre-iteration} compares
+\texttt{output/\allowbreak pre\_iteration\_authored\_predictions.json}
+with \texttt{labels.json} for those runs.
+
+\begin{table}[htbp]
+\centering
+\caption{Validator agreement with human labels on the authored runs, before
+the Part 4 iteration.}
+\label{tab:authored-pre-iteration}
+\begin{tabular}{lrrrrr}
+\hline
+Error family & TP & TN & FP & FN & MCC \\
+\hline
+\texttt{execution\_failure} & 5 & 10 & 0 & 0 & 1.0000 \\
+\texttt{wrong\_data}        & 0 & 4  & 2 & 4 & $-0.4082$ \\
+\texttt{wrong\_chart}       & 0 & 2  & 4 & 4 & $-0.6667$ \\
+\texttt{hard\_to\_read}     & 0 & 9  & 1 & 0 & 0.0000 \\
+\hline
+\multicolumn{5}{l}{Macro-MCC} & $-0.0187$ \\
+\hline
+\end{tabular}
+\end{table}
+
+All five Qwen runs lacked the required \texttt{figure.png}, and the validator
+identified all five execution failures. The scorer evaluates the three figure
+error families on the remaining ten runs. None of those figures had a human
+readability label. The scorer therefore reports a readability MCC of zero by
+convention. The one readability prediction was a false positive, and this
+dataset provides no estimate of recall for genuine readability problems.
+
+\paragraph{Missed errors on service-wide latency and throughput.}
+On \texttt{service-latency-and-qps}, both GLM and Ministral plotted the
+per-instance latencies of 10 and 100\,ms on the left and the per-instance
+throughputs of 9 and 1 QPS on the right. The prompt asked for one bar per
+panel across all completed requests.
+The required values were $(90\times10 + 10\times100)/100 = 19$\,ms and
+$(90+10)/10 = 10$ QPS. The agents used the wrong aggregation and drew two
+bars in each panel. For both runs, the validator returned an empty error list,
+missing both \texttt{wrong\_data} and \texttt{wrong\_chart}. The figures
+had plausible numbers, units, and panel titles. Checking the requested
+aggregation and counting the bars would have exposed both errors.
+
+\paragraph{False alarms on cache hit rates.}
+On \texttt{two-level-cache-hit-rates}, Ministral plotted L1 at
+$800/1000=80.0\%$, L2 at $150/200=75.0\%$, and Overall at
+$(800+150)/1000=95.0\%$. The bars appeared in the requested order on a
+linear 0--100 axis labeled \texttt{Hit rate (\%)}. The human error list was
+empty, but the validator flagged both \texttt{wrong\_data} and
+\texttt{wrong\_chart}. Its data-error explanation itself acknowledges that
+the L2 value is correct. Requiring each predicted error to identify a specific
+discrepancy between the request and the figure would help catch this
+inconsistency.
+
 \end{document}
