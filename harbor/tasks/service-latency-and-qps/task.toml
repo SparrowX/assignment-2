@@ -1,0 +1,30 @@
+schema_version = "1.4"
+artifacts = ["/app/figure.png", "/app/plot.py", "/app/plotted_values.json"]
+
+[task]
+name = "cmu-11768/service-latency-and-qps"
+version = "1.0.0"
+description = "Plot service-wide mean latency and throughput from two concurrent instances."
+keywords = ["visualization", "matplotlib"]
+
+[metadata]
+task_class = "data aggregation and transformation"
+chart_family = "two-panel bar"
+source = "tasks/service-latency-and-qps/task.json"
+
+[verifier]
+timeout_sec = 600.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 900.0
+os = "linux"
+cpus = 1
+memory_mb = 2048
+mcp_servers = []
+
+[environment.env]
+MPLBACKEND = "Agg"
