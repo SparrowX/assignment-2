@@ -1,23 +1,37 @@
 #!/bin/bash
-# Reference solution.  The oracle agent (`-a oracle`) runs this in /app; it is
-# what proves your task is solvable and that your verifier can say yes.
 set -euo pipefail
 
-# --- HARBOR-TEMPLATE-SENTINEL ---------------------------------------------
-# TODO: replace this whole block with the real solution, then delete the
-# `exit 1` below.  It must produce, unattended, exactly the outputs
-# instruction.md promises.  Until then this task scores 0, which is on purpose:
-# a template that scored 1.0 unimplemented would tell you that you were done.
-# ---------------------------------------------------------------------------
-cat >&2 <<'MSG'
-solve.sh is still the unedited template, so this task scores 0 by design.
+cat > plot.py <<'PY'
+import csv
+import json
+from collections import Counter
+from pathlib import Path
 
-Write the reference solution here: it must leave behind, in /app, every file
-instruction.md asks the agent for -- typically the plotting script, the PNG it
-saves, and any sidecar JSON.  Write the script with a heredoc and then run it,
-so the delivered figure is genuinely the one the script renders.
+import matplotlib.pyplot as plt
 
-Then run:  harbor run -p <this-task-dir> -a oracle --job-name <name>
-and expect reward 1.0.
-MSG
-exit 1
+panels = {"All traffic": Counter(), "ISP A": Counter(), "ISP B": Counter()}
+with Path("traffic.csv").open(newline="") as stream:
+    for row in csv.DictReader(stream):
+        code = row["status_code"]
+        count = int(row["requests"])
+        panels["All traffic"][code] += count
+        panels[f"ISP {row['isp']}"][code] += count
+
+codes = sorted(panels["All traffic"])
+palette = plt.get_cmap("tab10").colors
+colors = dict(zip(codes, palette))
+values = {}
+fig, axes = plt.subplots(1, 3, figsize=(10, 3.5), layout="constrained")
+for ax, (title, counts) in zip(axes, panels.items()):
+    total = sum(counts.values())
+    values[title] = {code: 100 * counts[code] / total for code in codes}
+    ax.pie([values[title][code] for code in codes], labels=codes, autopct="%.1f%%",
+           colors=[colors[code] for code in codes], startangle=90)
+    ax.set_title(title)
+
+fig.savefig("figure.png")
+plt.close(fig)
+Path("plotted_values.json").write_text(json.dumps(values, indent=2) + "\n")
+PY
+
+python plot.py
