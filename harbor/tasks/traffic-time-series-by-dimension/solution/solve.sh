@@ -1,23 +1,50 @@
 #!/bin/bash
-# Reference solution.  The oracle agent (`-a oracle`) runs this in /app; it is
-# what proves your task is solvable and that your verifier can say yes.
 set -euo pipefail
 
-# --- HARBOR-TEMPLATE-SENTINEL ---------------------------------------------
-# TODO: replace this whole block with the real solution, then delete the
-# `exit 1` below.  It must produce, unattended, exactly the outputs
-# instruction.md promises.  Until then this task scores 0, which is on purpose:
-# a template that scored 1.0 unimplemented would tell you that you were done.
-# ---------------------------------------------------------------------------
-cat >&2 <<'MSG'
-solve.sh is still the unedited template, so this task scores 0 by design.
+cat > plot.py <<'PY'
+import csv
+import json
+from collections import Counter
+from pathlib import Path
 
-Write the reference solution here: it must leave behind, in /app, every file
-instruction.md asks the agent for -- typically the plotting script, the PNG it
-saves, and any sidecar JSON.  Write the script with a heredoc and then run it,
-so the delivered figure is genuinely the one the script renders.
+import matplotlib.pyplot as plt
 
-Then run:  harbor run -p <this-task-dir> -a oracle --job-name <name>
-and expect reward 1.0.
-MSG
-exit 1
+with Path("traffic.csv").open(newline="") as stream:
+    rows = list(csv.DictReader(stream))
+minutes = sorted({r["minute"] for r in rows})
+isps = sorted({r["isp"] for r in rows})
+codes = sorted({r["status_code"] for r in rows})
+pairs = Counter()
+for row in rows:
+    pairs[row["isp"], row["status_code"], row["minute"]] += int(row["requests"])
+
+by_pair = {isp: {code: [pairs[isp, code, minute] for minute in minutes] for code in codes}
+           for isp in isps}
+by_isp = {isp: list(map(sum, zip(*by_pair[isp].values()))) for isp in isps}
+by_status = {code: [sum(pairs[isp, code, minute] for isp in isps) for minute in minutes]
+             for code in codes}
+total = list(map(sum, zip(*by_isp.values())))
+values = {"minutes": minutes, "all": total, "by_isp": by_isp, "by_status": by_status,
+          "by_pair": by_pair}
+
+fig, axes = plt.subplots(2, 2, figsize=(10, 7), layout="constrained")
+series = {
+    "All traffic": {"All traffic": total},
+    "By ISP": {f"ISP {isp}": data for isp, data in by_isp.items()},
+    "By status code": by_status,
+    "By ISP and status code": {f"ISP {isp} / {code}": by_pair[isp][code]
+                               for isp in isps for code in codes},
+}
+for ax, (title, lines) in zip(axes.flat, series.items()):
+    for label, data in lines.items():
+        ax.plot(minutes, data, marker="o", label=label)
+    ax.set(title=title, xlabel="Minute", ylabel="Requests per minute")
+    if len(lines) > 1:
+        ax.legend()
+
+fig.savefig("figure.png")
+plt.close(fig)
+Path("plotted_values.json").write_text(json.dumps(values, indent=2) + "\n")
+PY
+
+python plot.py

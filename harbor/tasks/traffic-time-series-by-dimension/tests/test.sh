@@ -5,6 +5,7 @@
 #
 # Everything needed is already in the image, so this downloads nothing and
 # works under network_mode = "no-network".
+cd /app || exit 1
 mkdir -p /logs/verifier
 
 # /usr/local/bin/python3 is the IMAGE interpreter -- the one with matplotlib,
