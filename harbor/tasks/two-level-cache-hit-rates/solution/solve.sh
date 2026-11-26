@@ -1,23 +1,26 @@
 #!/bin/bash
-# Reference solution.  The oracle agent (`-a oracle`) runs this in /app; it is
-# what proves your task is solvable and that your verifier can say yes.
 set -euo pipefail
 
-# --- HARBOR-TEMPLATE-SENTINEL ---------------------------------------------
-# TODO: replace this whole block with the real solution, then delete the
-# `exit 1` below.  It must produce, unattended, exactly the outputs
-# instruction.md promises.  Until then this task scores 0, which is on purpose:
-# a template that scored 1.0 unimplemented would tell you that you were done.
-# ---------------------------------------------------------------------------
-cat >&2 <<'MSG'
-solve.sh is still the unedited template, so this task scores 0 by design.
+cat > plot.py <<'PY'
+import json
+from pathlib import Path
 
-Write the reference solution here: it must leave behind, in /app, every file
-instruction.md asks the agent for -- typically the plotting script, the PNG it
-saves, and any sidecar JSON.  Write the script with a heredoc and then run it,
-so the delivered figure is genuinely the one the script renders.
+import matplotlib.pyplot as plt
 
-Then run:  harbor run -p <this-task-dir> -a oracle --job-name <name>
-and expect reward 1.0.
-MSG
-exit 1
+requests = 1000
+l1_hits = 800
+l2_hits = 150
+l2_lookups = requests - l1_hits
+rates = {"L1": 100 * l1_hits / requests, "L2": 100 * l2_hits / l2_lookups,
+         "Overall": 100 * (l1_hits + l2_hits) / requests}
+
+fig, ax = plt.subplots(figsize=(6, 4), layout="constrained")
+bars = ax.bar(list(rates), list(rates.values()))
+ax.set(ylim=(0, 100), ylabel="Hit rate (%)")
+ax.bar_label(bars, labels=[f"{value:g}%" for value in rates.values()], padding=2)
+fig.savefig("figure.png")
+plt.close(fig)
+Path("plotted_values.json").write_text(json.dumps(rates, indent=2) + "\n")
+PY
+
+python plot.py
