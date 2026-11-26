@@ -2,7 +2,7 @@ import json
 
 from PIL import Image
 
-from validator.baseline import _ask, judge_data_and_chart
+from validator.baseline import _ask
 from validator.prediction import Error, ErrorFamily
 from validator.runner import Run
 
@@ -24,6 +24,40 @@ def judge_execution(run: Run) -> list[Error]:
         )]
 
     return []
+
+
+def judge_data_and_chart(run: Run) -> list[Error]:
+    data_question = """
+Does the saved figure show incorrect data?
+
+Use the task and its inputs to determine what each requested series or
+group represents. When a calculation is required, derive the expected
+value using the requested grouping, aggregation, and units.
+
+Compare that expectation with the corresponding mark in the saved figure.
+If its exact value is hard to read, the final plotting code can help
+establish what was plotted. A missing value label alone does not establish
+that the underlying value is wrong. Treat numerically equivalent values
+as equal, allowing for the precision requested by the task.
+
+Answer YES only if you can name the affected group or series and state
+what was expected and what was actually plotted. Otherwise answer NO.
+"""
+    chart_question = """
+Does the saved figure violate an explicit chart-design requirement?
+
+Identify the requirements stated in the task and inspect the final PNG
+against them. If a requirement applies to every panel or mark, check each
+one. For example, match required value labels to their individual marks,
+and match legend entries to the series they identify. Accept alternative
+styling when the task leaves that choice open.
+
+Answer YES only if you can identify the requirement and point to a
+specific missing or conflicting feature in the figure. Otherwise answer NO.
+"""
+    data_errors = _ask(run, ErrorFamily.WRONG_DATA, data_question)
+    chart_errors = _ask(run, ErrorFamily.WRONG_CHART, chart_question)
+    return data_errors + chart_errors
 
 
 def _recent_figure_command(run: Run) -> str:
