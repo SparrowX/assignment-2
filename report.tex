@@ -228,4 +228,31 @@ the L2 value is correct. Requiring each predicted error to identify a specific
 discrepancy between the request and the figure would help catch this
 inconsistency.
 
+\subsection{Harbor reference solutions and mutant checks}
+
+Each of the five reference solutions earned a Harbor reward of 1.0. We then
+changed one line in each of two solutions and graded them with their original
+verifiers in the Harbor job \path{part3-mutants}. Both trials completed
+without exceptions.
+
+\paragraph{L2 hit-rate denominator.}
+The \path{l2-service-denominator} mutant divides the 150 L2 hits by all
+1,000 incoming requests. It draws the L2 bar at 15\%. Only 200 requests
+reached L2, so its hit rate should be 75\%. Harbor gave this mutant a
+reward of 0.0. Both tests failed.
+\path{test_per_cache_and_overall_percentages} found 15 in the submitted JSON
+where it expected 75. \path{test_axis_order_bar_heights_and_percent_labels}
+independently found the same discrepancy in the rendered bar height.
+
+\paragraph{Traffic labeled in the wrong time unit.}
+The \path{per-second-label} mutant labels every vertical axis
+\texttt{Requests per second} while plotting minute counts.
+For example, 188 requests in the first minute appear as 188 requests/s.
+The corresponding average rate is $188/60 \approx 3.13$ requests/s.
+Harbor gave this mutant a reward of 1.0. All four tests passed, including
+the replay on changed, shuffled input.
+The verifier checks the line values, markers, legends, and panel placement.
+Its figure probe does not read the vertical axis label, so none of these
+assertions detects the unit error.
+
 \end{document}
