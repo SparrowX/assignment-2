@@ -1,0 +1,21 @@
+{
+  "predictions": [
+    {
+      "run_id": "request-counter-windows__glm",
+      "errors": []
+    },
+    {
+      "run_id": "request-counter-windows__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "request-counter-windows__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    }
+  ]
+}

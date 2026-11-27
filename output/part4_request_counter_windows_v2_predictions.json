@@ -1,0 +1,39 @@
+{
+  "predictions": [
+    {
+      "run_id": "request-counter-windows__glm",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "In the window ending at 12:10, the requests_in_minute bar shows 76, but the expected value is 60."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The requests_in_minute bar in the 12:10 window is green, but the legend specifies it should be blue. The requests_total bar for the 12:10 window is missing, though one is required."
+        }
+      ]
+    },
+    {
+      "run_id": "request-counter-windows__ministral",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "At 12:10, the requests_in_minute bar shows 52, but the expected value is 60 based on the reference."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "At 12:10, the requests_total bar is missing, but one is required; only one bar is visible in this group instead of two."
+        }
+      ]
+    },
+    {
+      "run_id": "request-counter-windows__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    }
+  ]
+}
