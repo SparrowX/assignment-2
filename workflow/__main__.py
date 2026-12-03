@@ -6,11 +6,12 @@ import argparse
 import sys
 from collections.abc import Callable
 
-from . import evaluate, generate, package, submission, tasks
+from . import evaluate, generate, harbor_compare, package, submission, tasks
 
 COMMANDS: dict[str, tuple[str, Callable[[list[str]], None]]] = {
     "validate-tasks": ("validate authored task descriptors", tasks.main),
     "generate": ("generate runs for authored tasks", generate.main),
+    "compare-models": ("compare three models with Harbor task verifiers", harbor_compare.main),
     "package": ("scaffold harbor tasks from authored descriptors", package.main),
     "init-labels": ("create a blank human-label file", evaluate.init_labels_main),
     "validate-labels": ("validate labels and run coverage", evaluate.validate_labels_main),

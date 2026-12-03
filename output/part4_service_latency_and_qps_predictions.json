@@ -1,0 +1,21 @@
+{
+  "predictions": [
+    {
+      "run_id": "service-latency-and-qps__glm",
+      "errors": []
+    },
+    {
+      "run_id": "service-latency-and-qps__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "service-latency-and-qps__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    }
+  ]
+}
