@@ -1,258 +1,163 @@
 \documentclass[11pt]{article}
-
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{hyperref}
-
+\setcounter{secnumdepth}{0}
 \title{11-768 HW2: Evaluating a Data-Visualization Agent}
-\author{}
-\date{}
-
+\author{}\date{}
 \begin{document}
 \maketitle
 
-\section{Part 1: Examine Seed Agent Runs}
-
-\subsection{Baseline agreement with human labels}
-
-We matched the 110 predictions in \path{output/baseline_predictions.json} to
-\path{seed_labels.json} by run ID and scored each error family with
-\texttt{workflow score}. All 110 runs count toward execution failure. The other
-three families are scored on the 98 runs for which human reviewers had a valid
-figure to judge. A run can have more than one of those three errors.
+\noindent On 110 seed runs, checking the output file fixed execution grading.
+Chart design remained the weakest judgment. On 15 authored runs, computing
+the requested values exposed four incorrect figures the judge had accepted.
 
 \begin{center}
-\begin{tabular}{lrrrrr}
+\begin{tabular}{lrrr@{\hspace{1.5em}}rr}
 \toprule
-Error family & TP & TN & FP & FN & MCC \\
+& \multicolumn{3}{c}{Seed (110)} & \multicolumn{2}{c}{Authored (15)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}
+MCC & Baseline & Part 2 & Part 4 & Part 3 & Part 4\\
 \midrule
-\texttt{execution\_failure} & 3 & 65 & 33 & 9  & $-0.0576$ \\
-\texttt{wrong\_data}        & 0 & 73 & 0  & 25 & $0.0000$ \\
-\texttt{wrong\_chart}       & 3 & 27 & 0  & 68 & $0.1096$ \\
-\texttt{hard\_to\_read}     & 0 & 59 & 0  & 39 & $0.0000$ \\
+Execution failure & $-0.0576$ & 1.0000 & 1.0000 & 1.0000 & 1.0000\\
+Wrong data & 0.0000 & $-0.1445$ & 0.0670 & $-0.4082$ & 0.8165\\
+Wrong chart & 0.1096 & $-0.3798$ & $-0.2574$ & $-0.6667$ & 1.0000\\
+Hard to read & 0.0000 & 0.0014 & 0.0014 & 0.0000 & 0.0000\\
+\midrule
+Macro-MCC & 0.0130 & 0.1193 & \textbf{0.2028} & $-0.0187$ & \textbf{0.7041}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Execution is scored on every run. Content is scored on the 98 seed and 10
+authored runs with a valid figure according to human labels. Each error
+family has equal weight in macro-MCC.
+
+\section{Part 1: Baseline errors}
+\textbf{False execution failures.} Only 3 of the baseline's 36 execution
+alarms were genuine. Runs 004 and 022 both produced valid PNGs. On 004 the
+alarm suppressed two real defects, a linear axis and a missing cubing step.
+On 022 both active-user panels were correct. In both cases the judge's
+explanation acknowledged success, but its leading \texttt{YES} ended
+validation. A direct PNG decode would let both figures reach content checks.
+
+\smallskip\noindent\textbf{Invisible series.} The baseline accepted a white
+curve on white axes in 030 and a black half-violin on black axes in 038.
+The panel frame and quartile marks remained visible. Checking each expected
+series against its local background would isolate the missing shapes.
+
+\section{Part 2: File and readability checks}
+Pillow now decodes the saved PNG. This recovered all 12 execution failures
+and cleared all 33 false alarms. On 004, the content judge then flagged
+wrong data but missed the cubing error in its explanation. On clean run 022
+it falsely flagged data and design, citing colors and titles without naming
+an incorrect value.
+
+The readability prompt asks the model to locate each affected series, examine
+its background and outline, and check text clipping against the saved image.
+It includes the latest qualifying plotting command when it fits. It caught
+overlapping annotations in 052, still missed the invisible series in 030
+and 038, and falsely called a peak label clipped in 167. The closing
+parenthesis lay outside the axes but inside the saved image.
+
+\newpage
+\section{Part 3: Five authored tasks}
+The first three tasks test whether a plausible value uses the right window
+or denominator. The last two test whether grouping preserves the meaning of
+each panel. Each task ran once with GLM, Ministral, and Qwen.
+
+\begin{center}
+\begin{tabular}{@{}p{0.25\linewidth}p{0.68\linewidth}@{}}
+\toprule
+Task & Input and expected output\\
+\midrule
+Counter windows & Minute counts and a resetting cumulative counter in
+\path{counters.csv}. Each source must yield 70 and 60 requests in the two windows.\\
+Service latency and QPS & Two instances in the prompt. Request-weighted
+latency is $(90\times10+10\times100)/100=19$ ms. Combined throughput is
+$100/10=10$ QPS.\\
+Two-level cache & Lookup and hit counts in the prompt. L1, L2 and overall
+hit rates are 80\%, 75\% and 95\%. Only 200 requests reach L2.\\
+Status share by ISP & \path{traffic.csv}. Three pies use separate
+denominators for all traffic, ISP A and ISP B. Status colors must agree.\\
+Traffic time series & Minute counts in \path{traffic.csv}. Four panels show
+totals, ISP totals, status totals and individual ISP/status pairs.\\
 \bottomrule
 \end{tabular}
 \end{center}
 
-The \textbf{macro-MCC was 0.0130}, the unweighted mean across the four
-families. Of the 36 runs the baseline flagged as execution failures, only
-three were genuine failures. On the 98 runs eligible for visual assessment,
-it missed all 25 data errors, 68 of 71 chart-design errors, and all 39
-readability errors.
+\textbf{Agent errors and judge errors.} All five Qwen runs had no PNG and
+received the execution-failure label. For the ten remaining runs the human
+labels distinguish incorrect values, design violations and unreadable marks.
+For latency, GLM and Ministral each showed two instance bars per panel:
+both the numbers and the bar count were wrong. The Part 3 judge accepted
+both figures. It also flagged data and design on Ministral's correct cache
+chart, even though its explanation acknowledged the correct L2 percentage.
+No authored figure had a positive readability label, so the scorer assigns
+zero MCC and readability recall is undefined on this set.
 
-\subsection{False execution failures after a figure was produced}
+\smallskip\noindent\textbf{Harbor.} All five reference solutions earned
+1.0. The L2 denominator mutant drew 15\% instead of 75\% and earned 0.
+The JSON percentage assertion and the rendered bar-height check both caught
+it. The traffic-unit mutant plotted 188 requests per minute under the label
+\texttt{Requests per second}. It earned 1.0 because the verifier checked
+line values and legends but never read the vertical axis label.
 
-\paragraph{Run 004.}
-The saved PNG opens as a four-panel figure. The baseline's own evidence says
-the script ran, the figure was verified, and the agent submitted it. Yet its
-only prediction was \texttt{execution\_failure}. That decision also hid two
-errors the human reviewer found: the third panel used a linear horizontal
-axis where the task required a logarithmic one, and the fourth panel plotted
-values without the required cubing step.
+For these tasks, deterministic checks can decode a PNG, recompute expected
+data and inspect specified design properties such as bar heights or legend
+entries. A readability check can catch a chosen defect such as text outside
+the canvas, but passing it does not establish that all marks are legible.
+Private tasks have their own calculations and visual requirements, so these
+five task-specific verifiers cannot grade them directly.
 
-\paragraph{Run 022.}
-The trajectory records a successful script run followed by a file check. The
-saved PNG shows the monthly active-user series on adjacent linear and
-logarithmic plots, and the human label lists no errors. The baseline again
-reported \texttt{execution\_failure} even though its evidence explicitly
-describes successful execution and submission.
+\newpage
+\section{Part 4: Checking the requested values}
+The Part 3 judge accepted plausible bars at the wrong aggregation level.
+We changed its general prompts to require an expected value or design
+requirement and a conflicting mark. For calculated bars, the model extracts
+the calculation, Python evaluates it, and a separate model call reads the
+figure. For CSV windows, Python sums the rows and accounts for counter resets.
+The judge compares expected and observed values and bar counts.
 
-In both runs the recorded explanation contradicts the predicted label.
-In \path{validator/baseline.py}, a response beginning with \texttt{YES}
-sets the error flag. The remaining text is kept as evidence, but it cannot
-change the flag. An execution flag immediately ends validation, so a single
-misread answer can also suppress the data, design, and readability checks.
+\paragraph{Authored results.}
+Exact agreement rose from 6/15 to 13/15. The judge caught both the data and
+design errors in all four GLM and Ministral counter and latency figures.
+For example, the two minute-count bars at 12:10 showed 76 and 52 in the
+respective runs. Both should have shown 60. These four runs motivated the
+change and accounted for every positive data and design label in this set.
 
-\subsection{Missed series drawn in the background color}
+Two false alarms remained. On GLM's cache chart the trajectory says
+\textquotedblleft L1: 800 hits out of 1,000 lookups = 80\%\textquotedblright.
+The judge read the 80\% bar but claimed it should be 0.8\%, consistent
+with confusing a fraction with a percentage. On Ministral's ISP pie chart
+it reported a clipped \texttt{200} label that the reviewer accepted.
+There were no missed error families on the authored set.
 
-\paragraph{Run 030.}
-In the bottom-right panel of the $3\times3$ figure, the script draws $z$
-against $-w$ with a white line on white axes. The panel frame is visible,
-but the curve is indistinguishable from the plotting background. The human
-reviewer flagged this as \texttt{hard\_to\_read}. The baseline returned an
-empty error list.
+\paragraph{Seed results.}
+Data-error detections rose from 2 to 4 of 25 and false alarms fell from
+15 to 8. Chart-design false alarms also fell, from 13 to 7, but detections
+fell from 9 to 5 of 71. This left 66 missed chart errors despite the
+higher macro-MCC.
 
-\paragraph{Run 038.}
-The task calls for a split violin at each weekday, green for smokers and gray
-for non-smokers. The final script instead assigns black to the non-smoker
-half on a black background. The green halves and white quartile marks remain
-visible, but the right-hand distributions disappear. The reviewer flagged
-the invisible series as \texttt{hard\_to\_read} and the horizontal tick labels
-as a separate design error. The baseline returned an empty list here as well.
+Run 013 illustrates a miss. The task specified reversed plasma colors and
+horizontal limits of 0 to 20. Earlier drafts contained \verb|ax.set_xlim(0, 20)|.
+The script that produced the PNG instead used \verb|plt.colormaps["rainbow"]|
+and \verb|ax.set_xlim(-5, 25)|. The judge returned no errors. It may have
+credited an earlier draft or the agent's claim of success. Checking the
+last executed script against those two requirements would expose both errors.
 
-The baseline asks for one readability judgment about the whole image.
-These two misses suggest that visible marks elsewhere in a figure can mask
-a missing series unless the judge accounts for each expected series.
-
-\subsection{Proposed validator changes}
-
-\paragraph{Check the submitted artifact before judging its content.}
-Try to decode the final \texttt{figure.png} and load its pixels. Report an
-execution failure with the file-level reason if the output is missing or
-unreadable. When it decodes, continue to the content checks even if an
-earlier command failed. Runs 004 and 022 should both reach those checks.
-
-\paragraph{Check series visibility within each panel.}
-Ask the judge to identify the expected series from the task, legend, or final
-plotting code, then locate each series in the rendered panel. For a
-low-contrast finding, require the panel, the affected series, and evidence
-that its marks blend into the local plotting background. Use the final code
-to distinguish a series drawn in the background color from one never drawn
-at all. Evaluate both recovery of the missing series in 030 and 038 and
-false alarms on clearly visible series such as the orange line in 022.
-
-\section{Part 2: Improve Your Validator}
-
-\subsection{Implemented Changes}
-The execution check now opens the submitted PNG with Pillow and loads its
-pixels. A missing file or a decoding error yields \texttt{execution\_failure}
-and ends validation for that run. Every decodable figure reaches the three
-content checks, even if an earlier plotting attempt failed.
-
-The revised readability prompt asks the judge to name the affected series
-and panel, identify what lies behind the mark, and check whether a visible
-outline preserves its shape. It also checks for clipped or overlapping text.
-The judge receives the task, input data, trajectory, and PNG. When the most
-recent shell command mentioning both \texttt{savefig} and \texttt{figure.png}
-fits in 4,000 characters, the prompt repeats it and asks the judge to check
-that it ran and whether later actions changed the output.
-
-\subsection{Seed-Set Performance vs.\ Baseline}
-Both sets of predictions cover the same 110 runs. The four counts below are
-for the revised validator. As in Part 1, the three content checks are scored
-on the 98 runs with valid figures according to the human labels.
-
+\paragraph{Reproduction.}
+For commit \texttt{9d3f917}, run \texttt{python -m workflow score} with
+the following file pairs. The baseline and both pre-iteration predictions
+are also in \path{output/}.
 \begin{center}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{ll}
 \toprule
-& \multicolumn{2}{c}{MCC} & \multicolumn{4}{c}{Revised counts} \\
-\cmidrule(lr){2-3}\cmidrule(lr){4-7}
-Error family & Baseline & Revised & TP & TN & FP & FN \\
+\texttt{--labels} & \texttt{--predictions}\\
 \midrule
-\texttt{execution\_failure} & $-0.0576$ & $1.0000$ & 12 & 98 & 0 & 0 \\
-\texttt{wrong\_data}        & $0.0000$ & $-0.1445$ & 2 & 58 & 15 & 23 \\
-\texttt{wrong\_chart}       & $0.1096$ & $-0.3798$ & 9 & 14 & 13 & 62 \\
-\texttt{hard\_to\_read}     & $0.0000$ & $0.0014$ & 4 & 53 & 6 & 35 \\
-\midrule
-Macro-MCC & $0.0130$ & \textbf{0.1193} & & & & \\
+\path{seed_labels.json} & \path{output/final_seed_predictions.json}\\
+\path{labels.json} & \path{output/authored_predictions.json}\\
 \bottomrule
 \end{tabular}
 \end{center}
-
-The macro-MCC rose by 0.1063. The execution check recovered all 12 failures
-and cleared all 33 false alarms. Those 33 valid figures then reached the data
-and chart judges for the first time. All 15 data false positives and all 13
-chart false positives came from this group. On the other 65 valid figures,
-the data and chart decisions matched the baseline in every case.
-
-\subsection{Qualitative Analysis of Targeted Error Types}
-\paragraph{Runs 004 and 022: both figures now reach content checks.}
-On 004, the revised judge flagged the correct data-error family, but its
-explanation discussed axis settings and missed the omitted cubing step. It
-also missed the chart error. On 022, both panels correctly plot the same
-active-user counts, and the human label is clean. The judge flagged both data
-and design, citing title wording and different line colors. Its data verdict
-offers no example of an incorrect point or series.
-
-\paragraph{Runs 030 and 038: invisible series still escape detection.}
-Both runs again received empty error lists. The bottom-right white curve on
-white axes in 030 and the black non-smoker body on black axes in 038 remain
-false negatives. Visible frames in 030 and white quartile marks in 038 give
-the eye something to follow even where the data shape disappears. Asking
-for local contrast evidence did not consistently elicit that comparison.
-
-\paragraph{Readability hits and false alarms.}
-On 052 the judge correctly located two annotations at the same coordinates,
-$(-1.9, 0.62)$, but missed the invisible white interface line. On 167 the
-judge claimed that the peak annotation was clipped. Its closing parenthesis
-is visible in the saved image, just beyond the right edge of the axes and
-inside the figure. This false positive illustrates why a position close to
-an axis boundary is insufficient evidence that text was cut off in the PNG.
-
-\section{Part 3: Evaluate on Five Authored Tasks}
-
-We tested two kinds of tasks. Three required the agent to derive service
-metrics from counters, request counts, or cache lookups. Two required grouping
-traffic by ISP and HTTP status code, either across the observation period or
-at each minute. Each task was run with GLM, Ministral, and Qwen, giving 15 runs.
-Table~\ref{tab:authored-pre-iteration} compares
-\texttt{output/\allowbreak pre\_iteration\_authored\_predictions.json}
-with \texttt{labels.json} for those runs.
-
-\begin{table}[htbp]
-\centering
-\caption{Validator agreement with human labels on the authored runs, before
-the Part 4 iteration.}
-\label{tab:authored-pre-iteration}
-\begin{tabular}{lrrrrr}
-\hline
-Error family & TP & TN & FP & FN & MCC \\
-\hline
-\texttt{execution\_failure} & 5 & 10 & 0 & 0 & 1.0000 \\
-\texttt{wrong\_data}        & 0 & 4  & 2 & 4 & $-0.4082$ \\
-\texttt{wrong\_chart}       & 0 & 2  & 4 & 4 & $-0.6667$ \\
-\texttt{hard\_to\_read}     & 0 & 9  & 1 & 0 & 0.0000 \\
-\hline
-\multicolumn{5}{l}{Macro-MCC} & $-0.0187$ \\
-\hline
-\end{tabular}
-\end{table}
-
-All five Qwen runs lacked the required \texttt{figure.png}, and the validator
-identified all five execution failures. The scorer evaluates the three figure
-error families on the remaining ten runs. None of those figures had a human
-readability label. The scorer therefore reports a readability MCC of zero by
-convention. The one readability prediction was a false positive, and this
-dataset provides no estimate of recall for genuine readability problems.
-
-\paragraph{Missed errors on service-wide latency and throughput.}
-On \texttt{service-latency-and-qps}, both GLM and Ministral plotted the
-per-instance latencies of 10 and 100\,ms on the left and the per-instance
-throughputs of 9 and 1 QPS on the right. The prompt asked for one bar per
-panel across all completed requests.
-The required values were $(90\times10 + 10\times100)/100 = 19$\,ms and
-$(90+10)/10 = 10$ QPS. The agents used the wrong aggregation and drew two
-bars in each panel. For both runs, the validator returned an empty error list,
-missing both \texttt{wrong\_data} and \texttt{wrong\_chart}. The figures
-had plausible numbers, units, and panel titles. Checking the requested
-aggregation and counting the bars would have exposed both errors.
-
-\paragraph{False alarms on cache hit rates.}
-On \texttt{two-level-cache-hit-rates}, Ministral plotted L1 at
-$800/1000=80.0\%$, L2 at $150/200=75.0\%$, and Overall at
-$(800+150)/1000=95.0\%$. The bars appeared in the requested order on a
-linear 0--100 axis labeled \texttt{Hit rate (\%)}. The human error list was
-empty, but the validator flagged both \texttt{wrong\_data} and
-\texttt{wrong\_chart}. Its data-error explanation itself acknowledges that
-the L2 value is correct. Requiring each predicted error to identify a specific
-discrepancy between the request and the figure would help catch this
-inconsistency.
-
-\subsection{Harbor reference solutions and mutant checks}
-
-Each of the five reference solutions earned a Harbor reward of 1.0. We then
-changed one line in each of two solutions and graded them with their original
-verifiers in the Harbor job \path{part3-mutants}. Both trials completed
-without exceptions.
-
-\paragraph{L2 hit-rate denominator.}
-The \path{l2-service-denominator} mutant divides the 150 L2 hits by all
-1,000 incoming requests. It draws the L2 bar at 15\%. Only 200 requests
-reached L2, so its hit rate should be 75\%. Harbor gave this mutant a
-reward of 0.0. Both tests failed.
-\path{test_per_cache_and_overall_percentages} found 15 in the submitted JSON
-where it expected 75. \path{test_axis_order_bar_heights_and_percent_labels}
-independently found the same discrepancy in the rendered bar height.
-
-\paragraph{Traffic labeled in the wrong time unit.}
-The \path{per-second-label} mutant labels every vertical axis
-\texttt{Requests per second} while plotting minute counts.
-For example, 188 requests in the first minute appear as 188 requests/s.
-The corresponding average rate is $188/60 \approx 3.13$ requests/s.
-Harbor gave this mutant a reward of 1.0. All four tests passed, including
-the replay on changed, shuffled input.
-The verifier checks the line values, markers, legends, and panel placement.
-Its figure probe does not read the vertical axis label, so none of these
-assertions detects the unit error.
 
 \end{document}

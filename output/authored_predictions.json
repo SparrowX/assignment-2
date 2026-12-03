@@ -1,0 +1,135 @@
+{
+  "predictions": [
+    {
+      "run_id": "request-counter-windows__glm",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "In the second group (12:10), the requests_in_minute bar shows 76 but should be 60; the requests_total bar is missing but should be 60."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The requests_in_minute bar in the 12:10 group is green instead of blue; the requests_total bar is missing in the 12:10 group, and the legend indicates requests_total should be orange."
+        }
+      ]
+    },
+    {
+      "run_id": "request-counter-windows__ministral",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "In the (12:05, 12:10] window, requests_in_minute is shown as 52, but expected value is 60."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "In the (12:05, 12:10] window, the requests_total bar is missing, but one is required."
+        }
+      ]
+    },
+    {
+      "run_id": "request-counter-windows__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "service-latency-and-qps__glm",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "left: expected Mean Request Latency 19 ms, saw Instance A 10.0, Instance B 100.0; right: expected Throughput 10 QPS, saw Instance A 9.0, Instance B 1.0"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "left bar count: expected 1, saw 2; right bar count: expected 1, saw 2"
+        }
+      ]
+    },
+    {
+      "run_id": "service-latency-and-qps__ministral",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "left: expected Mean Request Latency 19 ms, saw A 10, B 100; right: expected Throughput 10 QPS, saw A 9.0, B 1.0"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "left bar count: expected 1, saw 2; right bar count: expected 1, saw 2"
+        }
+      ]
+    },
+    {
+      "run_id": "service-latency-and-qps__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "status-share-by-isp__glm",
+      "errors": []
+    },
+    {
+      "run_id": "status-share-by-isp__ministral",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is text clipping in the \"ISP B\" pie chart. The label \"200\" for the 50.0% slice is partially cut off at the bottom edge of the chart. This occurs because the text is positioned too close to the boundary of the pie chart area, and the `plt.tight_layout()` call does not fully account for the text placement, causing the label to be clipped. The evidence is visible in the figure: the \"200\" label is cut off at the bottom of the \"ISP B\" pie chart."
+        }
+      ]
+    },
+    {
+      "run_id": "status-share-by-isp__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "traffic-time-series-by-dimension__glm",
+      "errors": []
+    },
+    {
+      "run_id": "traffic-time-series-by-dimension__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "traffic-time-series-by-dimension__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "two-level-cache-hit-rates__glm",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The bar for L1 shows 80% instead of the required 0.8%."
+        }
+      ]
+    },
+    {
+      "run_id": "two-level-cache-hit-rates__ministral",
+      "errors": []
+    },
+    {
+      "run_id": "two-level-cache-hit-rates__qwen",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,662 @@
+{
+  "predictions": [
+    {
+      "run_id": "001",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "004",
+      "errors": []
+    },
+    {
+      "run_id": "008",
+      "errors": []
+    },
+    {
+      "run_id": "009",
+      "errors": []
+    },
+    {
+      "run_id": "010",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "013",
+      "errors": []
+    },
+    {
+      "run_id": "016",
+      "errors": []
+    },
+    {
+      "run_id": "021",
+      "errors": []
+    },
+    {
+      "run_id": "022",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The right panel (logarithmic scale) shows incorrect data. The series should be plotted with the same values as the left panel, but on a logarithmic y-axis. The expected values for the logarithmic scale are the same as the linear scale: 120, 240, 510, 1050, 2200, 4400, 9100, 18500. However, the plotted points in the right panel appear to be scaled incorrectly, as the y-values are not consistent with the logarithmic transformation of the original data. For example, the point at month 7 should be at approximately 18500, which on a log scale corresponds to a y-value of log10(18500) ≈ 4.267, but the plotted point is at a much higher value, suggesting a scaling error. The line in the right panel appears to be a different series, not the original data."
+        }
+      ]
+    },
+    {
+      "run_id": "023",
+      "errors": []
+    },
+    {
+      "run_id": "025",
+      "errors": []
+    },
+    {
+      "run_id": "026",
+      "errors": []
+    },
+    {
+      "run_id": "028",
+      "errors": []
+    },
+    {
+      "run_id": "029",
+      "errors": []
+    },
+    {
+      "run_id": "030",
+      "errors": []
+    },
+    {
+      "run_id": "031",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The bar for 'Disagree' under 'Open Floor Plans' shows 48% but is visually represented as the shortest bar, which contradicts the data where it should be the tallest."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The bars for each topic are not grouped side-by-side as required; instead, they appear in a single continuous sequence without clear grouping by topic."
+        }
+      ]
+    },
+    {
+      "run_id": "034",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The figure has a text clipping defect. The text \"white = positive, black = negative\" at the bottom of the plot is partially cut off at the bottom edge of the figure. The text is positioned at y = -0.04 in axes coordinates, which places it just below the bottom edge of the plot area. The text is clipped by the figure's boundary, making the last part of the text (likely the word \"negative\") invisible. This is evident from the visual evidence in the PNG where the text appears to be cut off at the bottom. The text is also overlapping with the x-axis labels, but the primary issue is the clipping at the bottom edge."
+        }
+      ]
+    },
+    {
+      "run_id": "038",
+      "errors": []
+    },
+    {
+      "run_id": "039",
+      "errors": []
+    },
+    {
+      "run_id": "046",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is text clipping at the bottom-right corner of the figure. The label \"1\" on the red flow segment is partially cut off, with the right edge of the text being obscured by the boundary of the figure. This is visible in the PNG, where the number \"1\" is truncated on the right side, making it difficult to read. The label is part of the initial flow with facecolor=\"red\" and rotation=60 degrees, and the clipping occurs at the edge of the saved figure."
+        }
+      ]
+    },
+    {
+      "run_id": "047",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The chart shows only one bar with a value of 47.9% for renewables, but it should have five bars (France, Germany, Brazil, India, Canada), each with three segments (Nuclear, Fossil, Renewables) summing to 100%."
+        }
+      ]
+    },
+    {
+      "run_id": "050",
+      "errors": []
+    },
+    {
+      "run_id": "051",
+      "errors": []
+    },
+    {
+      "run_id": "052",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is text clipping and overlap in the upper left text annotations. The two text lines \"Phase Field: 1/2 * (1 + tanh(gamma * x))\" and \"Composition: 1/2 * (1 + tanh(omega * x))\" are both placed at the same coordinates (-1.9, 0.62), causing the second text to overwrite the first. This is evident in the image where only the \"Composition\" text is visible, and the \"Phase Field\" text is missing. The overlap occurs because the code uses the same position for both text calls without adjusting the y-position to avoid overlap."
+        }
+      ]
+    },
+    {
+      "run_id": "053",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "055",
+      "errors": []
+    },
+    {
+      "run_id": "059",
+      "errors": []
+    },
+    {
+      "run_id": "060",
+      "errors": []
+    },
+    {
+      "run_id": "062",
+      "errors": []
+    },
+    {
+      "run_id": "065",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "068",
+      "errors": []
+    },
+    {
+      "run_id": "069",
+      "errors": []
+    },
+    {
+      "run_id": "070",
+      "errors": []
+    },
+    {
+      "run_id": "074",
+      "errors": []
+    },
+    {
+      "run_id": "075",
+      "errors": []
+    },
+    {
+      "run_id": "077",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The peak annotation text \"Peak: 3452.7 TAF (week 17)\" is partially clipped at the top edge of the plot area. The text is cut off at the top, making the last few characters of the annotation (specifically the closing parenthesis and the number 17) difficult to read. This clipping occurs because the annotation's position is set with `xytext=(peak_week + 1, peak_value + 50)`, which places the text above the peak point, and the y-axis limit is set to `max(...)*1.05`, which is very close to the peak value, leaving insufficient vertical space for the annotation text to be fully visible. The text is also partially obscured by the top border of the plot."
+        }
+      ]
+    },
+    {
+      "run_id": "079",
+      "errors": []
+    },
+    {
+      "run_id": "080",
+      "errors": []
+    },
+    {
+      "run_id": "081",
+      "errors": []
+    },
+    {
+      "run_id": "082",
+      "errors": []
+    },
+    {
+      "run_id": "083",
+      "errors": []
+    },
+    {
+      "run_id": "086",
+      "errors": []
+    },
+    {
+      "run_id": "087",
+      "errors": []
+    },
+    {
+      "run_id": "089",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "090",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The red circular markers representing the medians are partially obscured by the violin plot's outline, which is a dark blue line. This creates a visual conflict where the red markers are difficult to distinguish from the dark blue lines, especially for the Bus and Car groups. The red markers are not fully visible against the dark blue outline, making them hard to read.\n\nEvidence: The red circular markers are located at the median positions of each violin plot. The violin plots have a dark blue outline that extends vertically through the median markers. For the Bus and Car groups, the dark blue outline overlaps the red markers, reducing their visibility and making them difficult to read. The red markers are not clearly distinguishable from the dark blue outline, which is the surrounding axis/outline of the violin plot. This overlap creates a readability issue."
+        }
+      ]
+    },
+    {
+      "run_id": "091",
+      "errors": []
+    },
+    {
+      "run_id": "096",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "097",
+      "errors": []
+    },
+    {
+      "run_id": "098",
+      "errors": []
+    },
+    {
+      "run_id": "099",
+      "errors": []
+    },
+    {
+      "run_id": "103",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "104",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The annotation text \"Peak: 412 visits\" is correct, and it points to the highest point on the line chart, which is Thursday. However, the y-axis value for Thursday is labeled as 412 in the annotation, but the actual data point on the chart is at approximately 412, which matches the expected value. The issue is that the y-axis scale is not properly set to start at zero, which is a requirement. The y-axis starts at 0, but the scale is not visible, making it hard to read the exact values. The chart shows the correct data, but the y-axis scale is not properly set to start at zero, which is a requirement. The y-axis scale is not properly set to start at zero, which is a requirement. The y-axis scale is not properly set to start at zero, which is a requirement. The y-axis scale is not properly set to start at zero, which is a requirement. The y-axis scale is not properly set to start at zero, which is a requirement. The y-axis scale is not properly set to start at zero, which is a requirement. The y-axis scale is not properly set to start at zero, which"
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The annotation text \"Peak: 412 visits\" is clipped at the top edge of the figure. The text is positioned at y=430.0, which is above the y-axis limit of approximately 420 (max(visits) + 50 = 412 + 50 = 462, but the plot's y-axis extends to 420). The text is partially cut off by the top border of the plot area, making it difficult to read. The annotation arrow points to the correct data point (Thursday), but the text itself is obscured by the figure's boundary. This clipping defect makes the saved figure difficult to read."
+        }
+      ]
+    },
+    {
+      "run_id": "105",
+      "errors": []
+    },
+    {
+      "run_id": "106",
+      "errors": []
+    },
+    {
+      "run_id": "108",
+      "errors": []
+    },
+    {
+      "run_id": "111",
+      "errors": []
+    },
+    {
+      "run_id": "112",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is in the top panel (ax_top) where the slanted lines indicating the broken y-axis are partially obscured by the data points. The slanted lines are markers at the bottom of the top panel, but some of the blue scatter points overlap with these lines, making them difficult to see.\n\nEvidence:\n- The slanted lines are created with markers at the bottom of the top panel using ax_top.plot([0, 1], [0, 0], transform=ax_top.transAxes, **kw)\n- The data points in the top panel (y values 78-108) extend down to the bottom of the panel\n- Some of the blue scatter points overlap with the slanted lines, particularly around the x-axis at the bottom of the top panel\n- The lines are meant to be visible indicators of the broken axis, but their visibility is reduced by the overlapping data points\n\nThis overlap makes the broken axis indicator difficult to read, which is a concrete defect in the visualization."
+        }
+      ]
+    },
+    {
+      "run_id": "115",
+      "errors": []
+    },
+    {
+      "run_id": "117",
+      "errors": []
+    },
+    {
+      "run_id": "124",
+      "errors": []
+    },
+    {
+      "run_id": "125",
+      "errors": [
+        {
+          "family": "wrong_chart",
+          "evidence": "The requirement states that the bars must be in the same order as the rows appear in the file, and the genre names must be the x tick labels. The file lists the genres in the order: Mystery, Fantasy, Romance, Biography, Science, Poetry, Travel. However, the chart shows the genres in the order: Mystery, Fantasy, Romance, Biography, Science, Travel, Poetry. The \"Poetry\" bar is incorrectly placed after \"Science\" instead of being fifth, and \"Travel\" is incorrectly placed after \"Poetry\" instead of being seventh. This violates the requirement to keep the bars in the same order as the rows appear in the file."
+        }
+      ]
+    },
+    {
+      "run_id": "126",
+      "errors": []
+    },
+    {
+      "run_id": "128",
+      "errors": []
+    },
+    {
+      "run_id": "129",
+      "errors": []
+    },
+    {
+      "run_id": "130",
+      "errors": []
+    },
+    {
+      "run_id": "131",
+      "errors": []
+    },
+    {
+      "run_id": "135",
+      "errors": []
+    },
+    {
+      "run_id": "136",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The visible chart shows bars for Jim and Bill at positions 54, 100, 120, 145, but the required bars are at 98, 128 for Bill and 8, 99, 132 for Jim."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "main bar count: expected 2, saw 7"
+        }
+      ]
+    },
+    {
+      "run_id": "141",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The total response count for the USA is shown as 95 in the chart (18+9+15+25+30), but the required value is 102."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The bar for Germany shows a total of 101 responses (30+13+11+12+35), but the required value is 104."
+        },
+        {
+          "family": "hard_to_read",
+          "evidence": "The defect is in the label for the \"Formula 1\" category on the bar for \"China\". The value \"3\" is displayed in a light green segment, but the text is not clearly visible due to low contrast with the background color. The surrounding axis (the x-axis) is white, and the bar segment is a light green (approximately #99CC99). The text color is white, which blends into the light green background, making it difficult to read. This is a text clipping/overlap issue where the label is obscured by the lack of contrast. The location is the \"Formula 1\" segment of the \"China\" bar, where the number \"3\" is illegible."
+        }
+      ]
+    },
+    {
+      "run_id": "142",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The visible chart shows sports data for Football, Volleyball, Basketball, and Formula 1, but the required data includes no sports and instead specifies country-level values for USA, UK, Germany, Spain, China, and Italy with no sport segmentation."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "USA bar count: expected 1, saw 4; UK bar count: expected 1, saw 4; Germany bar count: expected 1, saw 4; Spain bar count: expected 1, saw 4; China bar count: expected 1, saw 4; Italy bar count: expected 1, saw 4"
+        }
+      ]
+    },
+    {
+      "run_id": "143",
+      "errors": []
+    },
+    {
+      "run_id": "145",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "146",
+      "errors": []
+    },
+    {
+      "run_id": "150",
+      "errors": []
+    },
+    {
+      "run_id": "153",
+      "errors": []
+    },
+    {
+      "run_id": "155",
+      "errors": []
+    },
+    {
+      "run_id": "156",
+      "errors": []
+    },
+    {
+      "run_id": "161",
+      "errors": []
+    },
+    {
+      "run_id": "163",
+      "errors": []
+    },
+    {
+      "run_id": "164",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The visible chart shows a bar for Bill from 100 to 175 seconds, but the required data specifies Bill's value as 8760.0 with no unit, which does not match the time-based bar lengths shown."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "left bar count: expected 2, saw 3"
+        }
+      ]
+    },
+    {
+      "run_id": "165",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The value for 'Baseline' is 42.5% in the chart, but 42.1% is required."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The chart includes a line connecting the data points, which is not specified in the design requirements."
+        }
+      ]
+    },
+    {
+      "run_id": "166",
+      "errors": []
+    },
+    {
+      "run_id": "167",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The peak annotation text \"Peak: 3452.7 TAF (week 17)\" is partially clipped at the top edge of the plot area. The text is cut off at the top, making the last few characters of the annotation (specifically the closing parenthesis and the number 17) difficult to read. This clipping occurs because the annotation's position is set with `xytext=(peak_week + 1, peak_value + 50)`, which places the text above the peak point, and the y-axis limit is set to `max(...)*1.05`, which is very close to the peak value, leaving insufficient vertical space for the annotation text to be fully visible. The text is also partially obscured by the top border of the plot."
+        }
+      ]
+    },
+    {
+      "run_id": "168",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "169",
+      "errors": []
+    },
+    {
+      "run_id": "170",
+      "errors": []
+    },
+    {
+      "run_id": "171",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "173",
+      "errors": [
+        {
+          "family": "hard_to_read",
+          "evidence": "The text containing the integral formula is clipped at the top and bottom edges of the bounding box. The text is partially cut off, making it difficult to read. The bounding box is set to have a white background with an alpha of 0.7, but the text is not fully contained within the visible area of the plot. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded region, and the bounding box is not large enough to contain the entire text. The text is also overlapping with the shaded region, which makes it harder to read. The text is located at the center of the shaded"
+        }
+      ]
+    },
+    {
+      "run_id": "175",
+      "errors": []
+    },
+    {
+      "run_id": "177",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The pie chart shows fruit distribution with bars for Apples, Oranges, and Bananas, but the required pie chart should represent 'Fruit Distribution' with a single bar of 1.0%."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "pie bar count: expected 1, saw 3; bar bar count: expected 1, saw 4"
+        }
+      ]
+    },
+    {
+      "run_id": "180",
+      "errors": []
+    },
+    {
+      "run_id": "181",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "183",
+      "errors": []
+    },
+    {
+      "run_id": "191",
+      "errors": []
+    },
+    {
+      "run_id": "195",
+      "errors": []
+    },
+    {
+      "run_id": "196",
+      "errors": []
+    },
+    {
+      "run_id": "199",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The histogram shows incorrect data. The expected bin counts for the given response times with bins [0,10), [10,20), [20,30), [30,40), [40,50), [50,60) are:\n- [0,10): 4 values (3, 5, 8, 9)\n- [10,20): 7 values (11, 12, 14, 15, 17, 18, 19)\n- [20,30): 6 values (21, 22, 23, 24, 26, 27)\n- [30,40): 4 values (31, 33, 35, 37)\n- [40,50): 2 values (42, 44)\n- [50,60): 7 values (51, 53, 56, 58)\n\nThe figure shows the following counts:\n- [0,10): 4 (correct)"
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The requirement specifies using exactly 6 bins of equal width covering the range 0 to 60 ms, with bin edges at 0, 10, 20, 30, 40, 50, 60. The histogram in the figure shows 6 bars, but the x-axis labels indicate the bins are centered at 5, 15, 25, 35, 45, 55, which suggests the bins are not properly aligned with the required edges. The first bar starts at 0 and ends at 10, but the x-axis label \"0\" is at the left edge of the first bar, and the next label \"10\" is at the right edge of the first bar, which is correct. However, the last bar ends at 60, and the x-axis label \"60\" is at the right edge of the last bar, which is correct. The issue is that the y-axis label is \"Count\", which is correct, but the x-axis label is \"Response Time (ms)\", which is correct. The title is \"Histogram of API Response Times\", which is correct. The histogram is plotted"
+        }
+      ]
+    },
+    {
+      "run_id": "200",
+      "errors": []
+    },
+    {
+      "run_id": "202",
+      "errors": []
+    },
+    {
+      "run_id": "203",
+      "errors": []
+    },
+    {
+      "run_id": "204",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The value for Cat-C is 50.1% in the chart, but it should be 58.2%."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The error bars are not symmetrically displayed with ±1 SEM as required."
+        }
+      ]
+    },
+    {
+      "run_id": "205",
+      "errors": []
+    },
+    {
+      "run_id": "206",
+      "errors": []
+    },
+    {
+      "run_id": "208",
+      "errors": [
+        {
+          "family": "execution_failure",
+          "evidence": "The run produced no figure.png."
+        }
+      ]
+    },
+    {
+      "run_id": "209",
+      "errors": []
+    },
+    {
+      "run_id": "210",
+      "errors": []
+    },
+    {
+      "run_id": "212",
+      "errors": []
+    },
+    {
+      "run_id": "213",
+      "errors": []
+    },
+    {
+      "run_id": "214",
+      "errors": []
+    },
+    {
+      "run_id": "216",
+      "errors": [
+        {
+          "family": "wrong_data",
+          "evidence": "The bar for 'Open Floor Plans' shows 'Agree' at 28%, but it should be 45%."
+        },
+        {
+          "family": "wrong_chart",
+          "evidence": "The order of the topics in the chart is incorrect; 'AI Coding Tools' appears before 'Open Floor Plans', but it should be after 'Four-Day Week'."
+        }
+      ]
+    }
+  ]
+}
